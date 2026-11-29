@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #0B0E14;
+  --bg-surface: #121824;
+  --bg-elevated: #182235;
+  --bg-glass: rgba(18, 24, 36, 0.78);
+  --border-subtle: rgba(226, 232, 240, 0.11);
+  --border-strong: rgba(226, 232, 240, 0.22);
+  --text-primary: #F3EFE6;
+  --text-secondary: #A6B1C2;
+  --text-muted: #7C889C;
+  --accent-primary: #FF9640;
+  --accent-primary-ink: #0B0E14;
+  --accent-primary-soft: rgba(255, 150, 64, 0.14);
+  --accent-navy: #2B4C7E;
+  --accent-navy-soft: rgba(43, 76, 126, 0.26);
+  --accent-live: #34D399;
+  --accent-live-soft: rgba(52, 211, 153, 0.14);
+  --tail-band-dark: #161D2C;
+  --tail-band-light: #A6B1C2;
+  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-base: #F6F2E9;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #ECE6D9;
+  --bg-glass: rgba(246, 242, 233, 0.84);
+  --border-subtle: rgba(17, 24, 39, 0.12);
+  --border-strong: rgba(17, 24, 39, 0.24);
+  --text-primary: #121824;
+  --text-secondary: #4B5568;
+  --text-muted: #5F6B80;
+  --accent-primary: #D96B16;
+  --accent-primary-ink: #FFFFFF;
+  --accent-primary-soft: rgba(217, 107, 22, 0.12);
+  --accent-navy: #183059;
+  --accent-navy-soft: rgba(24, 48, 89, 0.12);
+  --accent-live: #059669;
+  --accent-live-soft: rgba(5, 150, 105, 0.12);
+  --tail-band-dark: #183059;
+  --tail-band-light: #C6BFA9;
+  --shadow-card: 0 22px 50px -24px rgba(18, 24, 36, 0.18);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--accent-primary-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.raccoon-tail-track {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--tail-band-dark) 0px,
+    var(--tail-band-dark) 18px,
+    var(--tail-band-light) 18px,
+    var(--tail-band-light) 34px
+  );
+}
+
+.portrait-vignette-dark {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 52%,
+    rgba(11, 14, 20, 0.62) 82%,
+    rgba(11, 14, 20, 0.94) 100%
+  );
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.live-pulse-ring {
+  animation: livePulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
