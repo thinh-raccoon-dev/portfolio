@@ -236,7 +236,7 @@ export function Hero() {
           <div
             onMouseEnter={() => setSealHovered(true)}
             onMouseLeave={() => setSealHovered(false)}
-            className="absolute -bottom-5 -left-3 z-30 flex items-center gap-2 sm:-left-6"
+            className="absolute -right-2 -top-5 z-30 flex flex-row-reverse items-center gap-2 sm:-right-5"
           >
             <div className="relative rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-surface)] p-1.5 shadow-xl">
               <RaccoonMascot
@@ -246,7 +246,7 @@ export function Hero() {
             </div>
 
             {sealHovered && (
-              <div className="hidden max-w-[210px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-lg sm:block">
+              <div className="hidden max-w-[215px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-lg sm:block">
                 {theme === 'dark' ? t.hero.sealTooltipDark : t.hero.sealTooltipLight}
               </div>
             )}

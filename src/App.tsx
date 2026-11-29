@@ -15,7 +15,7 @@ import { ContactLaunchpad } from './components/sections/ContactLaunchpad';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { Toast } from './components/ui/Toast';
 
-const SECTION_IDS = ['about', 'projects', 'skills', 'services', 'contact'] as const;
+const SECTION_IDS = ['top', 'about', 'projects', 'skills', 'services', 'contact'] as const;
 
 function PortfolioShell() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -47,7 +47,9 @@ function PortfolioShell() {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+          setActiveSection(
+            visible[0].target.id === 'top' ? undefined : visible[0].target.id
+          );
         }
       },
       { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
