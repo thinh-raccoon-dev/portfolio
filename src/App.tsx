@@ -1,0 +1,106 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ProjectItem, ServiceIntentId } from './types/portfolio';
+import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
+import { SmoothScroll } from './components/layout/SmoothScroll';
+import { RaccoonTailProgress } from './components/layout/RaccoonTailProgress';
+import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
+import { Hero } from './components/sections/Hero';
+import { AboutJourney } from './components/sections/AboutJourney';
+import { ProjectsShowcase } from './components/sections/ProjectsShowcase';
+import { SkillsWorkbench } from './components/sections/SkillsWorkbench';
+import { ServicesWorkflow } from './components/sections/ServicesWorkflow';
+import { ContactLaunchpad } from './components/sections/ContactLaunchpad';
+import { ProjectModal } from './components/ui/ProjectModal';
+import { Toast } from './components/ui/Toast';
+
+const SECTION_IDS = ['about', 'projects', 'skills', 'services', 'contact'] as const;
+
+function PortfolioShell() {
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [contactIntent, setContactIntent] = useState<ServiceIntentId>('landing');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string | undefined>(undefined);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleBookService = useCallback((intent: ServiceIntentId) => {
+    setContactIntent(intent);
+    const target = document.getElementById('contact');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  return (
+    <SmoothScroll>
+      <RaccoonTailProgress />
+      <Navbar activeSection={activeSection} />
+      <main>
+        <Hero />
+        <AboutJourney />
+        <ProjectsShowcase onSelectProject={setActiveProject} />
+        <SkillsWorkbench onSelectProject={setActiveProject} />
+        <ServicesWorkflow onBookService={handleBookService} />
+        <ContactLaunchpad
+          selectedIntent={contactIntent}
+          onIntentChange={setContactIntent}
+          onNotify={showToast}
+        />
+      </main>
+      <Footer />
+      <ProjectModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
+      <Toast message={toastMessage} />
+    </SmoothScroll>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <LanguageProvider>
+        <PortfolioShell />
+      </LanguageProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
