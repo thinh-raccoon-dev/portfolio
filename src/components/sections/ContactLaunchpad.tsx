@@ -111,7 +111,7 @@ export function ContactLaunchpad({
         </div>
 
         {/* Contact Card with Layer 2 Anchor #3: Peeking Raccoon Companion */}
-        <div className="relative mt-20 rounded-[2rem] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:mt-24 sm:p-8 lg:p-10">
+        <div className="relative mt-28 rounded-[2rem] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] sm:mt-24 sm:p-8 lg:p-10">
           {/* Peeking 148x96 Raccoon perched over top border */}
           <div className="absolute -top-[74px] left-6 z-20 sm:left-10">
             <RaccoonMascot

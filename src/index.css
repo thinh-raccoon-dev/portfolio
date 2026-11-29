@@ -40,13 +40,13 @@
   --text-primary: #121824;
   --text-secondary: #4B5568;
   --text-muted: #5F6B80;
-  --accent-primary: #D96B16;
+  --accent-primary: #A64400;
   --accent-primary-ink: #FFFFFF;
-  --accent-primary-soft: rgba(217, 107, 22, 0.12);
+  --accent-primary-soft: rgba(166, 68, 0, 0.11);
   --accent-navy: #183059;
   --accent-navy-soft: rgba(24, 48, 89, 0.12);
-  --accent-live: #059669;
-  --accent-live-soft: rgba(5, 150, 105, 0.12);
+  --accent-live: #046C4E;
+  --accent-live-soft: rgba(4, 108, 78, 0.12);
   --tail-band-dark: #183059;
   --tail-band-light: #C6BFA9;
   --shadow-card: 0 22px 50px -24px rgba(18, 24, 36, 0.18);

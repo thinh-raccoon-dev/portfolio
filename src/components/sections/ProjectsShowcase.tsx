@@ -367,49 +367,44 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
               {filteredIndex.map((project, idx) => (
                 <div
                   key={project.id}
-                  data-testid={`index-row-${project.id}`}
                   onMouseEnter={() => enableFloatingPreview && setHoveredProject(project)}
-                  onClick={() => onSelectProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  className="group flex cursor-pointer flex-col gap-4 p-5 transition-colors duration-200 hover:bg-[var(--bg-elevated)]/70 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6"
+                  className="group flex flex-col gap-4 p-5 transition-colors duration-200 hover:bg-[var(--bg-elevated)]/70 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6"
                 >
-                  <div className="flex items-start gap-4 sm:items-center">
+                  <button
+                    type="button"
+                    data-testid={`index-row-${project.id}`}
+                    onClick={() => onSelectProject(project)}
+                    className="flex flex-1 items-start gap-4 text-left sm:items-center"
+                  >
                     {/* Mobile & tablet compact live thumbnail */}
-                    <div className="h-14 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
+                    <span className="block h-14 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
                       <img
                         src={assetUrl(project.screenshotPath)}
                         alt={project.title}
                         loading="lazy"
                         className="h-full w-full object-cover object-top"
                       />
-                    </div>
+                    </span>
 
                     <span className="hidden font-mono text-xs font-semibold text-[var(--text-muted)] lg:inline">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
 
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-xl">
+                    <span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-xl">
                           {project.title}
-                        </h4>
+                        </span>
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: project.accentHex }}
                         />
-                      </div>
-                      <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+                      </span>
+                      <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
                         {project.subtitle[locale]}
-                      </p>
-                    </div>
-                  </div>
+                      </span>
+                    </span>
+                  </button>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                     <div className="flex flex-wrap gap-1.5">
@@ -428,7 +423,6 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
                         aria-label={`${t.projects.openLive}: ${project.title}`}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
                       >
@@ -439,7 +433,6 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                           aria-label={`${t.projects.viewCode}: ${project.title}`}
                           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
                         >

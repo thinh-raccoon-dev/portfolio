@@ -69,6 +69,10 @@ function PortfolioShell() {
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  const handleCloseProject = useCallback(() => {
+    setActiveProject(null);
+  }, []);
+
   return (
     <SmoothScroll>
       <RaccoonTailProgress />
@@ -88,7 +92,7 @@ function PortfolioShell() {
       <Footer />
       <ProjectModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={handleCloseProject}
       />
       <Toast message={toastMessage} />
     </SmoothScroll>

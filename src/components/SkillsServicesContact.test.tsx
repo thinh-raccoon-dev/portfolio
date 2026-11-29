@@ -82,6 +82,10 @@ describe('SkillsWorkbench, ServicesWorkflow, and ContactLaunchpad', () => {
     const peeking = screen.getByTestId('raccoon-mascot-peeking');
     expect(peeking).toHaveAttribute('data-mood', 'idle');
 
+    const speechBubble = screen.getByTestId('raccoon-speech-bubble');
+    expect(speechBubble.className).toContain('left-0');
+    expect(speechBubble.className).not.toContain('-translate-x-1/2');
+
     await user.hover(screen.getByTestId('contact-channel-telegram'));
     expect(screen.getByTestId('raccoon-mascot-peeking')).toHaveAttribute('data-mood', 'telegram');
 

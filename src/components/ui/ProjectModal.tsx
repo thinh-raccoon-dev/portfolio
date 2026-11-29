@@ -14,8 +14,14 @@ export interface ProjectModalProps {
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { locale, t } = useLanguage();
   const reducedMotion = useReducedMotionPref();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!project) return;
@@ -24,13 +30,39 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     document.body.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
-      closeBtnRef.current?.focus();
+      if (!dialogRef.current?.contains(document.activeElement)) {
+        closeBtnRef.current?.focus();
+      }
     }, 20);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!current || current === first || !dialogRef.current.contains(current)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!current || current === last || !dialogRef.current.contains(current)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -41,13 +73,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       window.removeEventListener('keydown', onKeyDown);
       previousFocusRef.current?.focus?.();
     };
-  }, [project, onClose]);
+  }, [project]);
 
   return (
     <AnimatePresence>
       {project && (
         <motion.div
           key="project-modal-backdrop"
+          data-lenis-prevent
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
@@ -56,6 +89,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
         >
           <motion.div
+            ref={dialogRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"

@@ -58,16 +58,17 @@ export function RaccoonMascot({
         <AnimatePresence mode="wait">
           <motion.div
             key={speechText}
+            data-testid="raccoon-speech-bubble"
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute -top-12 left-1/2 z-20 w-max max-w-[260px] -translate-x-1/2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-center text-xs font-medium text-[var(--text-primary)] shadow-lg sm:left-full sm:top-1 sm:ml-3 sm:translate-x-0 sm:text-left"
+            className="pointer-events-none absolute -top-14 left-0 z-20 w-max max-w-[calc(100vw-3.5rem)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] shadow-lg sm:left-full sm:top-1 sm:ml-3 sm:max-w-[260px]"
           >
             <span>{speechText}</span>
             <span
               aria-hidden="true"
-              className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-[var(--border-strong)] bg-[var(--bg-surface)] sm:bottom-auto sm:-left-1.5 sm:top-4 sm:translate-x-0 sm:border-b-0 sm:border-l sm:border-r-0 sm:border-t"
+              className="absolute -bottom-1.5 left-12 h-3 w-3 rotate-45 border-b border-r border-[var(--border-strong)] bg-[var(--bg-surface)] sm:bottom-auto sm:-left-1.5 sm:top-4 sm:border-b-0 sm:border-l sm:border-r-0 sm:border-t"
             />
           </motion.div>
         </AnimatePresence>

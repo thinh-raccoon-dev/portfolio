@@ -64,6 +64,58 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     );
   });
 
+  it('keeps Tier 2 Open Live / View GitHub links out of role=button so Enter navigates instead of opening modal', async () => {
+    const user = userEvent.setup();
+    const onSelectProject = vi.fn();
+    wrap(<ProjectsShowcase onSelectProject={onSelectProject} />);
+
+    const deployedIndex = screen.getByTestId('deployed-index');
+    const liveLink = within(deployedIndex).getByRole('link', {
+      name: /Mở trang Live: PRM393 Exam Studio/i,
+    });
+    expect(liveLink.closest('[role="button"]')).toBeNull();
+
+    liveLink.focus();
+    await user.keyboard('{Enter}');
+    expect(onSelectProject).not.toHaveBeenCalled();
+  });
+
+  it('marks ProjectModal with data-lenis-prevent, traps Tab focus, and does not steal focus on parent re-render', async () => {
+    const user = userEvent.setup();
+    const onClose1 = vi.fn();
+    const onClose2 = vi.fn();
+    const alba = PROJECTS.find((p) => p.id === 'alba-34')!;
+
+    const { rerender } = wrap(<ProjectModal project={alba} onClose={onClose1} />);
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('data-lenis-prevent');
+    expect(dialog.parentElement).toHaveAttribute('data-lenis-prevent');
+
+    const closeBtn = within(dialog).getByRole('button', { name: /Đóng cửa sổ/i });
+    const githubLink = within(dialog).getByRole('link', { name: /Xem GitHub/i });
+
+    // Focus GitHub link (last focusable element), re-render parent with new onClose callback
+    githubLink.focus();
+    rerender(
+      <ThemeProvider>
+        <LanguageProvider>
+          <ProjectModal project={alba} onClose={onClose2} />
+        </LanguageProvider>
+      </ThemeProvider>
+    );
+    await new Promise((r) => setTimeout(r, 40));
+    expect(document.activeElement).toBe(githubLink);
+
+    // Tab from last focusable element must wrap to first focusable (closeBtn)
+    await user.tab();
+    expect(document.activeElement).toBe(closeBtn);
+
+    // Shift+Tab from first focusable must wrap back to last focusable (githubLink)
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(githubLink);
+  });
+
   it('shows conditional GitHub link cleanly in ProjectModal and closes on Escape', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
