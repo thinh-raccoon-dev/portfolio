@@ -82,9 +82,9 @@ export function Hero() {
             {t.hero.greeting}
           </p>
 
-          <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
             {headlineLines.map((line, idx) => (
-              <span key={line} className="block overflow-hidden pb-1">
+              <span key={line} className="block overflow-hidden pb-1 pt-0.5">
                 <motion.span
                   className="block"
                   initial={reducedMotion ? false : { y: '105%', opacity: 0 }}
