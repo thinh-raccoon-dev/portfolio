@@ -2,7 +2,7 @@ export const PROJECT_SCREENSHOT_SLUGS = [
   'alba-34',
   'kobo',
   'dtst-passport',
-  'anivsub',
+  'law-office',
   'prm393-studio',
   'dtst-landing',
   'raccoon-phim',

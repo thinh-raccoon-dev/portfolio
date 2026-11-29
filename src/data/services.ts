@@ -25,7 +25,7 @@ export const SERVICES: ServiceItem[] = [
         'Core SEO setup and turnkey deployment to Vercel or your custom domain.',
       ],
     },
-    proofProjectIds: ['alba-34', 'kobo', 'rimberio-coffee'],
+    proofProjectIds: ['alba-34', 'kobo', 'law-office'],
   },
   {
     id: 'fullstack',
@@ -51,7 +51,7 @@ export const SERVICES: ServiceItem[] = [
         'Clear deployment documentation and automated verification before launch.',
       ],
     },
-    proofProjectIds: ['dtst-passport', 'anivsub', 'raccoon-phim'],
+    proofProjectIds: ['dtst-passport', 'raccoon-phim'],
   },
   {
     id: 'polish',
@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
         'Restrained, tactile interaction polish with full prefers-reduced-motion support.',
       ],
     },
-    proofProjectIds: ['dtst-landing', 'prm393-studio'],
+    proofProjectIds: ['law-office', 'dtst-landing', 'prm393-studio'],
   },
 ];
 

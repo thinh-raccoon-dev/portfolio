@@ -16,7 +16,7 @@ export interface ProjectItem {
   title: string;
   subtitle: LocalizedText;
   year: string;
-  deployHost: 'Vercel' | 'GitHub Pages';
+  deployHost: 'Vercel' | 'GitHub Pages' | 'dongthapgo.com';
   liveUrl: string;
   githubUrl?: string;
   screenshotPath: string;

@@ -41,14 +41,14 @@ describe('Portfolio domain data integrity', () => {
     expect(JOURNEY_MILESTONES.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('contains the exact 8 verified deployed projects with proper tiers and AniVSub private repo omission', () => {
+  it('contains the exact 8 verified deployed projects with Law Office and dongthapgo.com', () => {
     expect(PROJECTS).toHaveLength(8);
     const liveUrls = PROJECTS.map((p) => p.liveUrl);
     expect(liveUrls).toEqual([
       'https://thinh-raccoon-dev.github.io/TheBuild/',
       'https://thinh-raccoon-dev.github.io/KOBO/',
-      'https://dtst-plan-3.vercel.app',
-      'https://anivsub.vercel.app',
+      'https://dongthapgo.com',
+      'https://law-office-alpha.vercel.app/',
       'https://thinh-raccoon-dev.github.io/-nPRM393/',
       'https://dtst-landing-page.vercel.app',
       'https://raccoon-phim-v1-0-0.vercel.app',
@@ -57,9 +57,12 @@ describe('Portfolio domain data integrity', () => {
 
     expect(PROJECTS.filter((p) => p.tier === 'flagship')).toHaveLength(4);
     expect(PROJECTS.filter((p) => p.tier === 'more')).toHaveLength(4);
+    expect(PROJECTS.find((p) => p.id === 'anivsub')).toBeUndefined();
 
-    const anivsub = PROJECTS.find((p) => p.id === 'anivsub');
-    expect(anivsub?.githubUrl).toBeUndefined();
+    const lawOffice = PROJECTS.find((p) => p.id === 'law-office');
+    expect(lawOffice?.githubUrl).toBe('https://github.com/thinh-raccoon-dev/Law-office');
+    const dtst = PROJECTS.find((p) => p.id === 'dtst-passport');
+    expect(dtst?.liveUrl).toBe('https://dongthapgo.com');
     const alba = PROJECTS.find((p) => p.id === 'alba-34');
     expect(alba?.githubUrl).toBe('https://github.com/thinh-raccoon-dev/TheBuild');
   });
@@ -86,9 +89,9 @@ describe('Portfolio domain data integrity', () => {
       'rimberio-coffee',
     ]);
     expect(filterIndexProjects(PROJECTS, 'all')).toHaveLength(8);
-    expect(filterIndexProjects(PROJECTS, 'creative')).toHaveLength(4);
-    expect(filterIndexProjects(PROJECTS, 'fullstack')).toHaveLength(3);
-    expect(filterIndexProjects(PROJECTS, 'media-edtech')).toHaveLength(3);
+    expect(filterIndexProjects(PROJECTS, 'creative')).toHaveLength(5);
+    expect(filterIndexProjects(PROJECTS, 'fullstack')).toHaveLength(2);
+    expect(filterIndexProjects(PROJECTS, 'media-edtech')).toHaveLength(2);
   });
 
   it('keeps complete VI and EN translation key parity', () => {

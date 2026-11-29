@@ -33,11 +33,11 @@ describe('SkillsWorkbench, ServicesWorkflow, and ContactLaunchpad', () => {
     expect(reactBtn).toHaveAttribute('aria-pressed', 'true');
 
     const proofStrip = screen.getByTestId('skill-proof-strip');
-    expect(within(proofStrip).getByText('Hộ chiếu Trải nghiệm Đồng Tháp')).toBeInTheDocument();
-    expect(within(proofStrip).getByText('AniVSub')).toBeInTheDocument();
+    expect(within(proofStrip).getByText(/Đồng Tháp Go/i)).toBeInTheDocument();
+    expect(within(proofStrip).getByText(/Law Office/i)).toBeInTheDocument();
 
-    await user.click(within(proofStrip).getByRole('button', { name: /AniVSub/i }));
-    expect(onSelectProject).toHaveBeenCalledWith(expect.objectContaining({ id: 'anivsub' }));
+    await user.click(within(proofStrip).getByRole('button', { name: /Law Office/i }));
+    expect(onSelectProject).toHaveBeenCalledWith(expect.objectContaining({ id: 'law-office' }));
   });
 
   it('switches workflow steps and forwards service booking intent', async () => {

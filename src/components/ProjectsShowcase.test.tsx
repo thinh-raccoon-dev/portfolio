@@ -46,15 +46,15 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Creative UI/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(4);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(5);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Full-stack/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(3);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(2);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Media & EdTech/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(3);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(2);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     // Clicking a row selects that project
@@ -116,34 +116,34 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     expect(document.activeElement).toBe(githubLink);
   });
 
-  it('shows conditional GitHub link cleanly in ProjectModal and closes on Escape', async () => {
+  it('shows Law Office Live & GitHub links, omits GitHub when private, and closes on Escape', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
-    const anivsub = PROJECTS.find((p) => p.id === 'anivsub')!;
-    const { rerender } = wrap(<ProjectModal project={anivsub} onClose={onClose} />);
+    const lawOffice = PROJECTS.find((p) => p.id === 'law-office')!;
+    const { rerender } = wrap(<ProjectModal project={lawOffice} onClose={onClose} />);
 
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByRole('link', { name: /Mở trang Live/i })).toHaveAttribute(
       'href',
-      'https://anivsub.vercel.app'
+      'https://law-office-alpha.vercel.app/'
     );
-    expect(within(dialog).queryByRole('link', { name: /Xem GitHub/i })).not.toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /Xem GitHub/i })).toHaveAttribute(
+      'href',
+      'https://github.com/thinh-raccoon-dev/Law-office'
+    );
 
     await user.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledTimes(1);
 
-    const alba = PROJECTS.find((p) => p.id === 'alba-34')!;
+    const privateSample = { ...lawOffice, githubUrl: undefined };
     rerender(
       <ThemeProvider>
         <LanguageProvider>
-          <ProjectModal project={alba} onClose={onClose} />
+          <ProjectModal project={privateSample} onClose={onClose} />
         </LanguageProvider>
       </ThemeProvider>
     );
-    expect(screen.getByRole('link', { name: /Xem GitHub/i })).toHaveAttribute(
-      'href',
-      'https://github.com/thinh-raccoon-dev/TheBuild'
-    );
+    expect(screen.queryByRole('link', { name: /Xem GitHub/i })).not.toBeInTheDocument();
   });
 });

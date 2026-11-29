@@ -166,7 +166,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         'Một trang web tốt cần nhanh, rõ ràng và mang dấu ấn riêng. Mình thích kết hợp nền tảng lập trình full-stack chắc tay với sự tinh nghịch, sáng tạo trong từng chuyển động để người xem nhớ ngay sau lần ghé đầu tiên.',
       storyLead: 'Đứng giữa hai thế giới: kỹ sư hệ thống và người kể chuyện bằng giao diện.',
       storyDetail:
-        'Xuất phát từ chuyên ngành Kỹ thuật Phần mềm tại ĐH FPT, mình không dừng ở bài tập mẫu mà liên tục đưa sản phẩm thật lên Vercel và GitHub Pages — từ hệ thống du lịch thông minh có QR & MongoDB, nền tảng streaming HLS cho đến các trang flagship scrollytelling viết tay ở 60fps.',
+        'Xuất phát từ chuyên ngành Kỹ thuật Phần mềm tại ĐH FPT, mình không dừng ở bài tập mẫu mà liên tục đưa sản phẩm thật lên tên miền riêng, Vercel và GitHub Pages — từ nền tảng du lịch thông minh dongthapgo.com có QR & MongoDB, website thương hiệu văn phòng luật sư hai phiên bản giao diện cho đến các trang flagship scrollytelling viết tay ở 60fps.',
       journeyHeading: 'Các cột mốc đã đi qua',
     },
     projects: {
@@ -297,7 +297,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         'Great web software should feel fast, clear, and unmistakably human. I pair solid full-stack engineering with playful, purposeful motion so every visit leaves a lasting impression.',
       storyLead: 'Working at the intersection of dependable systems and expressive interfaces.',
       storyDetail:
-        'Trained in Software Engineering at FPT University, I focus on shipping real deployments to Vercel and GitHub Pages — spanning full-stack QR tourism platforms with MongoDB, HLS streaming pipelines, and custom 60fps scrollytelling flagships.',
+        'Trained in Software Engineering at FPT University, I focus on shipping real deployments to custom domains, Vercel, and GitHub Pages — spanning the dongthapgo.com full-stack QR tourism platform with MongoDB, a dual-edition law firm showcase, and custom 60fps scrollytelling flagships.',
       journeyHeading: 'Milestones shipped so far',
     },
     projects: {

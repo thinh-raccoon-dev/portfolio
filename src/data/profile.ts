@@ -115,12 +115,12 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'fullstack-platforms',
     period: { vi: '10 — 11 / 2026', en: 'Oct – Nov 2026' },
     title: { vi: 'Hệ thống Full-stack & Công cụ cộng đồng', en: 'Full-stack Platforms & Community Tools' },
-    subtitle: { vi: 'Hộ chiếu Đồng Tháp · AniVSub · PRM393 Studio', en: 'Dong Thap Passport · AniVSub · PRM393 Studio' },
+    subtitle: { vi: 'Đồng Tháp Go · Law Office · PRM393 Studio', en: 'Dong Thap Go · Law Office · PRM393 Studio' },
     detail: {
-      vi: 'Phát triển nền tảng du lịch thông minh React 19 + Express 5 + MongoDB có bản đồ & check-in QR, web streaming HLS + AWS S3 + NextAuth, và studio 300 câu ôn thi FPT.',
-      en: 'Engineered a full-stack smart tourism passport (React 19, Express 5, MongoDB, QR check-in), an HLS + S3 anime streaming platform, and a 300-question FPT exam studio.',
+      vi: 'Phát triển nền tảng du lịch thông minh dongthapgo.com (React 19 + Express 5 + MongoDB + QR/GPS), website văn phòng luật sư hai phiên bản giao diện và studio 300 câu ôn thi FPT.',
+      en: 'Engineered the dongthapgo.com full-stack smart tourism passport (React 19, Express 5, MongoDB, QR/GPS), a dual-edition law firm website, and a 300-question FPT exam studio.',
     },
-    tags: ['React 19', 'TypeScript', 'Express 5', 'MongoDB', 'HLS.js'],
+    tags: ['React 19', 'TypeScript', 'Express 5', 'MongoDB', 'Vite'],
   },
   {
     id: 'creative-dev-now',
