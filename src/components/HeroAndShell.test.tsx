@@ -51,7 +51,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     const user = userEvent.setup();
     renderShell();
 
-    expect(screen.getByRole('link', { name: /Khám phá 8 dự án live/i })).toHaveAttribute('href', '#projects');
+    expect(screen.getByRole('link', { name: /Khám phá 9 dự án live/i })).toHaveAttribute('href', '#projects');
     expect(screen.getByRole('link', { name: /Trao đổi hợp tác/i })).toHaveAttribute('href', '#contact');
 
     const portrait = screen.getByRole('img', { name: /Lại Văn Thịnh/i });
@@ -60,7 +60,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     const langBtn = screen.getByRole('button', { name: /Chuyển sang Tiếng Anh/i });
     await user.click(langBtn);
 
-    expect(screen.getByRole('link', { name: /Explore 8 live projects/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore 9 live projects/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Let's collaborate/i })).toBeInTheDocument();
   });
 

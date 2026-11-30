@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { PROFILE } from '../../data/profile';
+import { PROJECTS } from '../../data/projects';
 import { assetUrl } from '../../lib/assets';
 import { useCoarsePointer, useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 import { NocturnalCanvas } from '../mascot/NocturnalCanvas';
@@ -142,7 +143,7 @@ export function Hero() {
           >
             <div>
               <p className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-                8
+                {PROJECTS.length}
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                 {t.hero.statProjectsLabel}

@@ -150,6 +150,43 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Dual-Theme UI'],
   },
   {
+    id: 'gymday',
+    tier: 'more',
+    categories: ['media-edtech'],
+    title: 'GymDay 2027',
+    subtitle: {
+      vi: 'PWA theo dõi giảm cân, thực đơn 0 tủ lạnh & Auto-Coach sức khỏe',
+      en: 'PWA Weight-Loss, No-Fridge Nutrition & Health Auto-Coach App',
+    },
+    year: '2026',
+    deployHost: 'Vercel',
+    liveUrl: 'https://gymday-alpha.vercel.app/',
+    githubUrl: 'https://github.com/thinh-raccoon-dev/gymday',
+    screenshotPath: 'images/projects/gymday.png',
+    accentHex: '#15803D',
+    role: {
+      vi: 'Creator & Frontend Engineer (Solo)',
+      en: 'Creator & Frontend Engineer (Solo)',
+    },
+    summary: {
+      vi: 'Ứng dụng web PWA theo dõi giảm mỡ bền vững và tập luyện an toàn khớp gối trước Tết 2027: check-in 5 thói quen trong 10 giây, lưới Heatmap tiến độ, biểu đồ Recharts, Auto-Coach quét chéo cảnh báo sức khỏe, 29 món ăn không cần tủ lạnh và sao lưu JSON/CSV.',
+      en: 'Client-side PWA for sustainable fat loss and knee-safe workouts toward Tet 2027: 10-second 5-habit check-ins, progress heatmaps, Recharts analytics, rule-based Auto-Coach health alerts, 29 no-fridge Vietnamese meal plans, and JSON/CSV export.',
+    },
+    highlights: {
+      vi: [
+        '100% Client-side PWA cài trực tiếp lên màn hình điện thoại, lưu bền vững trên trình duyệt kèm xuất/nhập JSON & CSV Excel tiếng Việt.',
+        '5 tab thực chiến: Check-in 10 giây & bộ đếm Micro-break 60 phút, biểu đồ Recharts + Auto-Coach 5 quy tắc, 29 món ăn không tủ lạnh và đồng hồ tập 15 phút an toàn khớp gối.',
+        'Xây dựng với React 19, TypeScript strict, Tailwind CSS 4, Vite và kiểm thử tự động bằng Vitest.',
+      ],
+      en: [
+        'Installable offline-ready client-side PWA with persistent browser storage plus JSON backup/restore and Vietnamese-friendly CSV export.',
+        '5 practical modules: 10-second habit check-in & floating 60m micro-break timer, Recharts + rule-based Auto-Coach, 29 no-fridge meal plans, and knee-safe 15-minute workout timer.',
+        'Built with React 19, strict TypeScript, Tailwind CSS 4, Vite, and Vitest automated test coverage.',
+      ],
+    },
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'Recharts', 'Vite', 'PWA'],
+  },
+  {
     id: 'prm393-studio',
     tier: 'more',
     categories: ['media-edtech'],

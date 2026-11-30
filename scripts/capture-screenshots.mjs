@@ -22,6 +22,7 @@ const TARGETS = [
   { slug: 'kobo', url: 'https://thinh-raccoon-dev.github.io/KOBO/' },
   { slug: 'dtst-passport', url: 'https://dongthapgo.com' },
   { slug: 'law-office', url: 'https://law-office-alpha.vercel.app/' },
+  { slug: 'gymday', url: 'https://gymday-alpha.vercel.app/' },
   { slug: 'prm393-studio', url: 'https://thinh-raccoon-dev.github.io/-nPRM393/' },
   { slug: 'dtst-landing', url: 'https://dtst-landing-page.vercel.app' },
   { slug: 'raccoon-phim', url: 'https://raccoon-phim-v1-0-0.vercel.app' },

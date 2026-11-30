@@ -9,8 +9,8 @@ Portfolio cá nhân của **Lại Văn Thịnh (`Thinh.Raccoon.Dev`)** — Creat
 
 - **Nhận diện Nocturnal Raccoon + Light Mode:** Giao diện tối Than Chì / Xanh Navy hòa quyện chân dung gấu mèo vest + chế độ sáng kem ấm đạt chuẩn tương phản WCAG 2.2 AA.
 - **Linh thú Raccoon 2 lớp:** Chân dung nghiêng 3D ở Hero + linh thú SVG tương tác (mắt dõi theo chuột, tự đeo/tháo kính râm theo Sáng/Tối, thanh tiến độ cuộn đuôi sọc, thò đầu phản ứng tại mục Liên hệ).
-- **Chuyển động không lặp lại:** Canvas hạt đêm, chữ sáng theo cuộn + trục hành trình tự vẽ SVG (`GSAP ScrollTrigger` + `Lenis`), 4 dự án Flagship xếp lớp chiều sâu, danh mục lọc 8 dự án có ảnh preview nổi bám chuột (`Motion`), thẻ kỹ năng đối chiếu trực tiếp sang dự án live và stepper quy trình 4 bước.
-- **8 dự án đã triển khai thực tế:** ALBA 34, KŌBŌ, Đồng Tháp Go (`dongthapgo.com`), Law Office (`law-office-alpha.vercel.app`), PRM393 Exam Studio, Đồng Tháp Smart Travel, Raccoon.phim và Rimberio Coffee.
+- **Chuyển động không lặp lại:** Canvas hạt đêm, chữ sáng theo cuộn + trục hành trình tự vẽ SVG (`GSAP ScrollTrigger` + `Lenis`), 4 dự án Flagship xếp lớp chiều sâu, danh mục lọc 9 dự án có ảnh preview nổi bám chuột (`Motion`), thẻ kỹ năng đối chiếu trực tiếp sang dự án live và stepper quy trình 4 bước.
+- **9 dự án đã triển khai thực tế:** ALBA 34, KŌBŌ, Đồng Tháp Go (`dongthapgo.com`), Law Office (`law-office-alpha.vercel.app`), GymDay 2027 (`gymday-alpha.vercel.app`), PRM393 Exam Studio, Đồng Tháp Smart Travel, Raccoon.phim và Rimberio Coffee.
 - **Song ngữ VI / EN** & **Liên hệ đa kênh không cần backend** (Email, 2 SĐT, Zalo, Telegram, Facebook, GitHub + trình soạn nhanh Gmail/Zalo/Telegram).
 
 ## Công nghệ

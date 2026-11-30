@@ -3,6 +3,7 @@ export const PROJECT_SCREENSHOT_SLUGS = [
   'kobo',
   'dtst-passport',
   'law-office',
+  'gymday',
   'prm393-studio',
   'dtst-landing',
   'raccoon-phim',

@@ -11,10 +11,10 @@ describe('assetUrl and public media manifest', () => {
     expect(assetUrl('/images/projects/kobo.png', '/Portfolio')).toBe('/Portfolio/images/projects/kobo.png');
   });
 
-  it('has portrait and all 8 live project screenshots present on disk', () => {
+  it('has portrait and all 9 live project screenshots present on disk', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     expect(fs.existsSync(path.join(publicDir, 'images/raccoon-portrait.jpg'))).toBe(true);
-    expect(PROJECT_SCREENSHOT_SLUGS).toHaveLength(8);
+    expect(PROJECT_SCREENSHOT_SLUGS).toHaveLength(9);
     for (const slug of PROJECT_SCREENSHOT_SLUGS) {
       const filePath = path.join(publicDir, `images/projects/${slug}.png`);
       expect(fs.existsSync(filePath)).toBe(true);
