@@ -1,4 +1,8 @@
-import type { ContactChannel, JourneyMilestone } from '../types/portfolio';
+import type {
+  CertificationItem,
+  ContactChannel,
+  JourneyMilestone,
+} from '../types/portfolio';
 
 export const PROFILE = {
   fullName: 'Lại Văn Thịnh',
@@ -13,6 +17,10 @@ export const PROFILE = {
   githubUrl: 'https://github.com/thinh-raccoon-dev',
   githubHandle: 'thinh-raccoon-dev',
   portraitPath: 'images/raccoon-portrait.jpg',
+  cvPaths: {
+    vi: 'cv/Lai-Van-Thinh-CV-VI.pdf',
+    en: 'cv/Lai-Van-Thinh-CV-EN.pdf',
+  },
 } as const;
 
 export const CONTACT_CHANNELS: ContactChannel[] = [
@@ -91,46 +99,90 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: 'fpt-foundation',
-    period: { vi: 'Nền tảng học thuật', en: 'Academic Foundation' },
+    period: { vi: '2022 – 2026 (Dự kiến)', en: '2022 – 2026 (Expected)' },
     title: { vi: 'Kỹ thuật Phần mềm — ĐH FPT', en: 'Software Engineering — FPT University' },
-    subtitle: { vi: 'Tư duy hệ thống & sản phẩm thực chiến', en: 'Systems thinking & practical product craft' },
+    subtitle: { vi: 'Cơ sở Cần Thơ · Nền tảng hệ thống & sản phẩm', en: 'Can Tho Campus · Systems & product craft' },
     detail: {
-      vi: 'Xây dựng nền tảng chắc về cấu trúc dữ liệu, OOP, kiến trúc web hiện đại và lập trình di động (Flutter/Dart) gắn liền với đồ án sản phẩm thật.',
-      en: 'Grounded in data structures, OOP, modern web architecture, and mobile development (Flutter/Dart) focused on shipping working software.',
+      vi: 'Xây dựng nền tảng chắc về cấu trúc dữ liệu, OOP, kiến trúc web hiện đại, cơ sở dữ liệu và lập trình di động (Flutter/Dart) gắn liền với đồ án sản phẩm thật.',
+      en: 'Grounded in data structures, OOP, modern web architecture, databases, and mobile development (Flutter/Dart) focused on shipping working software.',
     },
-    tags: ['Software Engineering', 'Flutter & Dart', 'Git Workflow'],
+    tags: ['Software Engineering', 'Flutter & Dart', 'Databases'],
   },
   {
-    id: 'first-deployments',
-    period: { vi: '06 / 2026', en: 'Jun 2026' },
-    title: { vi: 'Đưa sản phẩm đầu tiên lên production', en: 'First Public Production Shipments' },
-    subtitle: { vi: 'Rimberio Coffee · Raccoon.phim · Portfolio v1', en: 'Rimberio Coffee · Raccoon.phim · Portfolio v1' },
-    detail: {
-      vi: 'Triển khai trọn vòng đời từ thiết kế giao diện responsive đến tích hợp API phim Vietsub HD với Next.js, Express và MongoDB trên Vercel & GitHub Pages.',
-      en: 'Shipped responsive brand landing pages and a Vietsub HD movie streaming platform powered by Next.js, Express, MongoDB, and OPhim API.',
+    id: 'fpt-software-ojt',
+    period: { vi: '09/2025 – 01/2026', en: 'Sep 2025 – Jan 2026' },
+    title: {
+      vi: 'Thực tập sinh Frontend (OJT) — FPT Software — CN Cần Thơ',
+      en: 'Frontend / Web Developer Intern (OJT) — FPT Software Can Tho',
     },
-    tags: ['Next.js', 'REST API', 'Vercel', 'GitHub Pages'],
+    subtitle: { vi: 'Chứng chỉ OJT · Mã OJT261263', en: 'OJT Certificate · Ref OJT261263' },
+    detail: {
+      vi: 'Hoàn thành kỳ thực tập On-the-Job Training 4 tháng tại FPT Software — CN Cần Thơ: phát triển giao diện React/TypeScript, ghép REST API và làm việc theo quy trình Agile/Scrum & Git.',
+      en: 'Completed a 4-month On-the-Job Training internship at FPT Software Can Tho: building responsive React/TypeScript UIs, integrating REST APIs, and shipping inside an Agile/Scrum & Git workflow.',
+    },
+    tags: ['FPT Software', 'React', 'TypeScript', 'Agile/Scrum', 'REST API'],
   },
   {
     id: 'fullstack-platforms',
-    period: { vi: '10 — 11 / 2026', en: 'Oct – Nov 2026' },
-    title: { vi: 'Hệ thống Full-stack & Công cụ cộng đồng', en: 'Full-stack Platforms & Community Tools' },
-    subtitle: { vi: 'Đồng Tháp Go · Law Office · PRM393 Studio', en: 'Dong Thap Go · Law Office · PRM393 Studio' },
+    period: { vi: '06 – 11 / 2026', en: 'Jun – Nov 2026' },
+    title: { vi: 'Hệ thống Full-stack, PWA & Công cụ cộng đồng', en: 'Full-stack Platforms, PWAs & Community Tools' },
+    subtitle: { vi: 'Đồng Tháp Go · Law Office · GymDay 2027 · PRM393', en: 'Dong Thap Go · Law Office · GymDay 2027 · PRM393' },
     detail: {
-      vi: 'Phát triển nền tảng du lịch thông minh dongthapgo.com (React 19 + Express 5 + MongoDB + QR/GPS), website văn phòng luật sư hai phiên bản giao diện và studio 300 câu ôn thi FPT.',
-      en: 'Engineered the dongthapgo.com full-stack smart tourism passport (React 19, Express 5, MongoDB, QR/GPS), a dual-edition law firm website, and a 300-question FPT exam studio.',
+      vi: 'Triển khai thực tế nền tảng du lịch thông minh dongthapgo.com (React 19 + Express 5 + MongoDB + QR/GPS), website văn phòng luật sư hai phiên bản giao diện, PWA GymDay và studio 300 câu ôn thi FPT.',
+      en: 'Shipped dongthapgo.com (React 19, Express 5, MongoDB, QR/GPS), a dual-edition law firm showcase, the GymDay 2027 health PWA, and a 300-question FPT exam studio.',
     },
-    tags: ['React 19', 'TypeScript', 'Express 5', 'MongoDB', 'Vite'],
+    tags: ['React 19', 'Express 5', 'MongoDB', 'PWA', 'Vitest'],
   },
   {
     id: 'creative-dev-now',
     period: { vi: 'Hiện tại', en: 'Present' },
     title: { vi: 'Creative Web 60fps & Sẵn sàng hợp tác', en: '60fps Creative Web & Open to Collaborate' },
-    subtitle: { vi: 'ALBA 34 · KŌBŌ Flagship · Nhận Thực tập/Junior & Freelance', en: 'ALBA 34 · KŌBŌ Flagship · Open for Roles & Freelance' },
+    subtitle: { vi: 'ALBA 34 · KŌBŌ Flagship · Nhận Fresher/Junior & Freelance', en: 'ALBA 34 · KŌBŌ Flagship · Open for Roles & Freelance' },
     detail: {
-      vi: 'Chế tác các trang flagship scrollytelling tương tác sâu bằng Canvas, SVG động và vật lý chuyển động mượt 60fps — sẵn sàng đồng hành cùng doanh nghiệp và khách hàng.',
+      vi: 'Chế tác các trang flagship scrollytelling tương tác sâu bằng Canvas, SVG động và vật lý chuyển động mượt 60fps — sẵn sàng đồng hành cùng đội ngũ kỹ thuật và khách hàng.',
       en: 'Crafting bespoke 60fps interactive scrollytelling experiences with Canvas, dynamic SVG, and tactile motion — ready for engineering teams and freelance clients.',
     },
-    tags: ['Canvas 60fps', 'GSAP', 'Motion', 'Scrollytelling'],
+    tags: ['Canvas 60fps', 'GSAP', 'Motion', 'Cloudflare Workers'],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'ojt-fpt-software',
+    title: {
+      vi: 'Chứng chỉ On-the-Job Training (OJT)',
+      en: 'On-the-Job Training (OJT) Certificate',
+    },
+    issuer: {
+      vi: 'FPT Software — CN Cần Thơ (ĐH FPT cấp)',
+      en: 'FPT Software — Can Tho Branch (FPT University)',
+    },
+    issuedDate: { vi: '03/2026', en: 'Mar 2026' },
+    credentialId: 'OJT261263',
+  },
+  {
+    id: 'english-summit-2',
+    title: {
+      vi: 'Academic Preparatory English — Level 6 (Summit 2)',
+      en: 'Academic Preparatory English — Level 6 (Summit 2)',
+    },
+    issuer: {
+      vi: 'Trường Đại học FPT — CN Cần Thơ',
+      en: 'FPT University — Can Tho Campus',
+    },
+    issuedDate: { vi: '11/2023', en: 'Nov 2023' },
+    credentialId: 'ENG2310568',
+  },
+  {
+    id: 'coursera-web-design',
+    title: {
+      vi: 'Web Design for Everybody: Basics of Web Development & Coding',
+      en: 'Web Design for Everybody: Basics of Web Development & Coding',
+    },
+    issuer: {
+      vi: 'University of Michigan · Coursera',
+      en: 'University of Michigan · Coursera',
+    },
+    issuedDate: { vi: 'Coursera Specialization', en: 'Coursera Specialization' },
   },
 ];

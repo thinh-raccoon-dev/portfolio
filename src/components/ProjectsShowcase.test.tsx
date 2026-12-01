@@ -21,9 +21,13 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     window.localStorage.clear();
   });
 
-  it('renders AboutJourney with FPT University Software Engineering milestone and SVG spine', () => {
+  it('renders AboutJourney with FPT University, FPT Software OJT milestone, certificates, and SVG spine', () => {
     wrap(<AboutJourney />);
-    expect(screen.getByText(/Kỹ thuật Phần mềm — ĐH FPT/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Kỹ thuật Phần mềm — ĐH FPT/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /FPT Software — CN Cần Thơ/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/OJT261263/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Summit 2/i)).toBeInTheDocument();
+    expect(screen.getByText(/Web Design for Everybody/i)).toBeInTheDocument();
     expect(screen.getByTestId('journey-svg-spine')).toBeInTheDocument();
   });
 

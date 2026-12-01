@@ -53,6 +53,8 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
 
     expect(screen.getByRole('link', { name: /Khám phá 9 dự án live/i })).toHaveAttribute('href', '#projects');
     expect(screen.getByRole('link', { name: /Trao đổi hợp tác/i })).toHaveAttribute('href', '#contact');
+    const cvViLink = screen.getByRole('link', { name: /Tải CV/i });
+    expect(cvViLink.getAttribute('href')).toContain('cv/Lai-Van-Thinh-CV-VI.pdf');
 
     const portrait = screen.getByRole('img', { name: /Lại Văn Thịnh/i });
     expect(portrait.getAttribute('src')).toContain('images/raccoon-portrait.jpg');
@@ -62,6 +64,8 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
 
     expect(screen.getByRole('link', { name: /Explore 9 live projects/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Let's collaborate/i })).toBeInTheDocument();
+    const cvEnLink = screen.getByRole('link', { name: /Download CV/i });
+    expect(cvEnLink.getAttribute('href')).toContain('cv/Lai-Van-Thinh-CV-EN.pdf');
   });
 
   it('respects prefers-reduced-motion without starting continuous requestAnimationFrame canvas loops', () => {

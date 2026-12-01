@@ -103,3 +103,11 @@ export interface JourneyMilestone {
   detail: LocalizedText;
   tags: string[];
 }
+
+export interface CertificationItem {
+  id: string;
+  title: LocalizedText;
+  issuer: LocalizedText;
+  issuedDate: LocalizedText;
+  credentialId?: string;
+}

@@ -1,6 +1,6 @@
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { PROFILE } from '../../data/profile';
@@ -11,7 +11,7 @@ import { NocturnalCanvas } from '../mascot/NocturnalCanvas';
 import { RaccoonMascot } from '../mascot/RaccoonMascot';
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const { theme } = useTheme();
   const reducedMotion = useReducedMotionPref();
   const coarsePointer = useCoarsePointer();
@@ -131,6 +131,16 @@ export function Hero() {
             >
               <span>{t.hero.ctaSecondary}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
+            <a
+              href={assetUrl(PROFILE.cvPaths[locale])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+            >
+              <FileDown className="h-4 w-4 text-[var(--accent-primary)]" />
+              <span>{t.hero.ctaCv}</span>
             </a>
           </motion.div>
 

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Award } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { JOURNEY_MILESTONES } from '../../data/profile';
+import { CERTIFICATIONS, JOURNEY_MILESTONES } from '../../data/profile';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -126,6 +127,35 @@ export function AboutJourney() {
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 {t.about.storyDetail}
               </p>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+              <div className="flex items-center gap-2">
+                <Award className="h-4 w-4 text-[var(--accent-primary)]" />
+                <h3 className="font-display text-sm font-bold text-[var(--text-primary)]">
+                  {t.about.certificatesHeading}
+                </h3>
+              </div>
+              <ul className="mt-3.5 space-y-3">
+                {CERTIFICATIONS.map((cert) => (
+                  <li
+                    key={cert.id}
+                    className="border-l-2 border-[var(--accent-primary)]/50 pl-3 text-xs sm:text-sm"
+                  >
+                    <p className="font-semibold text-[var(--text-primary)]">
+                      {cert.title[locale]}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                      {cert.issuer[locale]} · {cert.issuedDate[locale]}
+                      {cert.credentialId ? (
+                        <span className="ml-1.5 font-mono text-[11px] text-[var(--accent-primary)]">
+                          ({cert.credentialId})
+                        </span>
+                      ) : null}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 

@@ -22,6 +22,7 @@ export interface TranslationBundle {
     lead: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    ctaCv: string;
     statProjectsLabel: string;
     statFocusValue: string;
     statFocusLabel: string;
@@ -39,6 +40,7 @@ export interface TranslationBundle {
     storyLead: string;
     storyDetail: string;
     journeyHeading: string;
+    certificatesHeading: string;
   };
   projects: {
     sectionTitle: string;
@@ -149,6 +151,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       lead: 'Mình xây dựng ứng dụng web full-stack chỉn chu và các landing page tương tác mượt 60fps — đủ chiều sâu kỹ thuật cho đội ngũ phát triển, đủ sức hút thẩm mỹ để chốt ấn tượng với khách hàng.',
       ctaPrimary: 'Khám phá 9 dự án live',
       ctaSecondary: 'Trao đổi hợp tác',
+      ctaCv: 'Tải CV (PDF)',
       statProjectsLabel: 'Dự án đang chạy live',
       statFocusValue: 'Full-stack',
       statFocusLabel: 'React, Node & Canvas',
@@ -166,8 +169,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         'Một trang web tốt cần nhanh, rõ ràng và mang dấu ấn riêng. Mình thích kết hợp nền tảng lập trình full-stack chắc tay với sự tinh nghịch, sáng tạo trong từng chuyển động để người xem nhớ ngay sau lần ghé đầu tiên.',
       storyLead: 'Đứng giữa hai thế giới: kỹ sư hệ thống và người kể chuyện bằng giao diện.',
       storyDetail:
-        'Xuất phát từ chuyên ngành Kỹ thuật Phần mềm tại ĐH FPT, mình không dừng ở bài tập mẫu mà liên tục đưa sản phẩm thật lên tên miền riêng, Vercel và GitHub Pages — từ nền tảng du lịch thông minh dongthapgo.com có QR & MongoDB, website thương hiệu văn phòng luật sư hai phiên bản giao diện cho đến các trang flagship scrollytelling viết tay ở 60fps.',
+        'Xuất phát từ chuyên ngành Kỹ thuật Phần mềm tại ĐH FPT và đã hoàn thành kỳ thực tập OJT tại FPT Software — CN Cần Thơ, mình liên tục đưa sản phẩm thật lên tên miền riêng, Cloudflare Workers, Vercel và GitHub Pages — từ nền tảng du lịch thông minh dongthapgo.com, website văn phòng luật sư hai giao diện đến các trang flagship scrollytelling 60fps.',
       journeyHeading: 'Các cột mốc đã đi qua',
+      certificatesHeading: 'Chứng chỉ đã xác nhận',
     },
     projects: {
       sectionTitle: 'Dự án đã deploy thực tế',
@@ -280,6 +284,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       lead: 'I build dependable full-stack web applications and fluid 60fps interactive landing pages — engineered with clean code for hiring teams and unmistakable craft for freelance clients.',
       ctaPrimary: 'Explore 9 live projects',
       ctaSecondary: "Let's collaborate",
+      ctaCv: 'Download CV (PDF)',
       statProjectsLabel: 'Live deployed projects',
       statFocusValue: 'Full-stack',
       statFocusLabel: 'React, Node & Canvas',
@@ -297,8 +302,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         'Great web software should feel fast, clear, and unmistakably human. I pair solid full-stack engineering with playful, purposeful motion so every visit leaves a lasting impression.',
       storyLead: 'Working at the intersection of dependable systems and expressive interfaces.',
       storyDetail:
-        'Trained in Software Engineering at FPT University, I focus on shipping real deployments to custom domains, Vercel, and GitHub Pages — spanning the dongthapgo.com full-stack QR tourism platform with MongoDB, a dual-edition law firm showcase, and custom 60fps scrollytelling flagships.',
+        'Trained in Software Engineering at FPT University with enterprise Frontend OJT experience at FPT Software Can Tho, I ship live deployments across custom domains, Cloudflare Workers, Vercel, and GitHub Pages — spanning dongthapgo.com, a dual-edition law firm showcase, and 60fps scrollytelling flagships.',
       journeyHeading: 'Milestones shipped so far',
+      certificatesHeading: 'Verified Certifications',
     },
     projects: {
       sectionTitle: 'Live Deployed Projects',

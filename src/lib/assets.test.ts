@@ -20,5 +20,10 @@ describe('assetUrl and public media manifest', () => {
       expect(fs.existsSync(filePath)).toBe(true);
       expect(fs.statSync(filePath).size).toBeGreaterThan(10_000);
     }
+    for (const cvFile of ['cv/Lai-Van-Thinh-CV-EN.pdf', 'cv/Lai-Van-Thinh-CV-VI.pdf']) {
+      const filePath = path.join(publicDir, cvFile);
+      expect(fs.existsSync(filePath)).toBe(true);
+      expect(fs.statSync(filePath).size).toBeGreaterThan(20_000);
+    }
   });
 });
