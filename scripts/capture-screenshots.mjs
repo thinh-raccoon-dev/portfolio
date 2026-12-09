@@ -22,6 +22,7 @@ const TARGETS = [
   { slug: 'kobo', url: 'https://thinh-raccoon-dev.github.io/KOBO/' },
   { slug: 'dtst-passport', url: 'https://dongthapgo.com' },
   { slug: 'law-office', url: 'https://law-office-alpha.vercel.app/' },
+  { slug: 'nailplus', url: 'https://nailplus.vercel.app/', webgl: true },
   { slug: 'gymday', url: 'https://gymday-alpha.vercel.app/' },
   { slug: 'prm393-studio', url: 'https://thinh-raccoon-dev.github.io/-nPRM393/' },
   { slug: 'dtst-landing', url: 'https://dtst-landing-page.vercel.app' },
@@ -33,19 +34,30 @@ for (const target of TARGETS) {
   const dest = path.join(outDir, `${target.slug}.png`);
   console.log(`Capturing ${target.slug} from ${target.url}...`);
   try {
-    execFileSync(
-      chromePath,
-      [
-        '--headless=new',
-        '--disable-gpu',
-        '--hide-scrollbars',
-        '--window-size=1440,900',
-        '--virtual-time-budget=9000',
-        `--screenshot=${dest}`,
-        target.url,
-      ],
-      { stdio: 'pipe', timeout: 45_000 }
-    );
+    const args = target.webgl
+      ? [
+          '--headless=new',
+          '--enable-webgl',
+          '--use-gl=angle',
+          '--use-angle=swiftshader',
+          '--enable-unsafe-swiftshader',
+          '--ignore-gpu-blocklist',
+          '--hide-scrollbars',
+          '--window-size=1440,900',
+          '--virtual-time-budget=12000',
+          `--screenshot=${dest}`,
+          target.url,
+        ]
+      : [
+          '--headless=new',
+          '--disable-gpu',
+          '--hide-scrollbars',
+          '--window-size=1440,900',
+          '--virtual-time-budget=9000',
+          `--screenshot=${dest}`,
+          target.url,
+        ];
+    execFileSync(chromePath, args, { stdio: 'pipe', timeout: 60_000 });
     const size = fs.existsSync(dest) ? fs.statSync(dest).size : 0;
     console.log(`  OK: ${target.slug}.png (${Math.round(size / 1024)} KB)`);
   } catch (err) {

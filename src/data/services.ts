@@ -25,7 +25,7 @@ export const SERVICES: ServiceItem[] = [
         'Core SEO setup and turnkey deployment to Vercel or your custom domain.',
       ],
     },
-    proofProjectIds: ['alba-34', 'kobo', 'law-office'],
+    proofProjectIds: ['alba-34', 'kobo', 'nailplus', 'law-office'],
   },
   {
     id: 'fullstack',

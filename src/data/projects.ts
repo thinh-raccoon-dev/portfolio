@@ -150,6 +150,43 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Dual-Theme UI'],
   },
   {
+    id: 'nailplus',
+    tier: 'more',
+    categories: ['creative'],
+    title: 'Solène — Pearl Rituals',
+    subtitle: {
+      vi: 'Phòng trưng bày Nail & Botanical Spa 3D cong tương tác bằng Three.js',
+      en: 'Interactive 3D Curved Gallery for Nail & Botanical Spa',
+    },
+    year: '2026',
+    deployHost: 'Vercel',
+    liveUrl: 'https://nailplus.vercel.app/',
+    githubUrl: 'https://github.com/thinh-raccoon-dev/nail_plus',
+    screenshotPath: 'images/projects/nailplus.png',
+    accentHex: '#D98C86',
+    role: {
+      vi: 'Creative Frontend Developer (Solo)',
+      en: 'Creative Frontend Developer (Solo)',
+    },
+    summary: {
+      vi: 'Trải nghiệm web 3D không dùng framework cho thương hiệu Solène (New York · Sydney · Toronto): dạo bước qua hành lang triển lãm cong dựng bằng Three.js WebGL với 60 khung trưng bày, chuyển cảnh WAAPI mượt sang trang liệu trình, đổi tiền tệ USD/AUD/CAD tức thì và ngăn đặt lịch trượt ngang.',
+      en: 'Zero-framework Three.js WebGL editorial showcase for Solène (New York · Sydney · Toronto): walk a curved 3D museum gallery of 60 treatment frames, glide into detail pages via WAAPI transitions, switch USD/AUD/CAD live, and book through a slide-over drawer.',
+    },
+    highlights: {
+      vi: [
+        'Phòng trưng bày 3D cong bằng Three.js r160 WebGL kèm bảng chú thích vẽ Canvas theo font serif, tương tác kéo/cuộn có quán tính và zoom camera mượt vào từng liệu trình.',
+        'Hỗ trợ 2 chế độ Gallery 3D / Danh sách 9 liệu trình, tìm kiếm nhanh ⌘K, lưu mục yêu thích và chuyển đổi đa tiền tệ (USD, AUD, CAD) thời gian thực.',
+        'Ngăn đặt lịch trượt ngang tùy biến cơ sở (SoHo, Paddington, Yorkville), chuyên viên, phụ kiện spa, thẻ quà tặng và tự tính tổng thời lượng lẫn chi phí.',
+      ],
+      en: [
+        'Curved Three.js r160 WebGL gallery with Canvas-rendered serif museum plaques, inertial scroll/drag glide, and smooth camera focus on each ritual.',
+        'Dual 3D Gallery & 9-treatment List views, instant ⌘K quick search, saved rituals, and live multi-currency pricing across USD, AUD, and CAD.',
+        'Slide-over booking drawer with studio (SoHo, Paddington, Yorkville), specialist, add-on, and gift card customization calculating session duration and subtotals.',
+      ],
+    },
+    techStack: ['Three.js', 'WebGL', 'Vanilla JS', 'WAAPI', 'HTML5', 'CSS3'],
+  },
+  {
     id: 'gymday',
     tier: 'more',
     categories: ['media-edtech'],

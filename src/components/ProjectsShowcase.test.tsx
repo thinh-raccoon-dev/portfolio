@@ -40,18 +40,19 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     const deployedIndex = screen.getByTestId('deployed-index');
 
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(5);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
+    expect(within(deployedIndex).getByText(/Solène — Pearl Rituals/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText(/GymDay/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText('PRM393 Exam Studio')).toBeInTheDocument();
     expect(within(deployedIndex).queryByText('ALBA 34 — TheBuild')).not.toBeInTheDocument();
 
     // Switch through every filter tab and assert Tier 1 remains strictly 4 cards
     await user.click(screen.getByRole('tab', { name: /Tất cả/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(9);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(10);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Creative UI/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(5);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Full-stack/i }));
