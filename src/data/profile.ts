@@ -136,13 +136,13 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: 'creative-dev-now',
     period: { vi: 'Hiện tại', en: 'Present' },
-    title: { vi: 'Creative Web 60fps & Sẵn sàng hợp tác', en: '60fps Creative Web & Open to Collaborate' },
-    subtitle: { vi: 'ALBA 34 · KŌBŌ Flagship · Nhận Fresher/Junior & Freelance', en: 'ALBA 34 · KŌBŌ Flagship · Open for Roles & Freelance' },
+    title: { vi: 'Creative Web 3D/60fps & Sẵn sàng hợp tác', en: '3D/60fps Creative Web & Open to Collaborate' },
+    subtitle: { vi: 'ALBA 34 · Solène 3D · KŌBŌ · Nhận Fresher/Junior & Freelance', en: 'ALBA 34 · Solène 3D · KŌBŌ · Open for Roles & Freelance' },
     detail: {
-      vi: 'Chế tác các trang flagship scrollytelling tương tác sâu bằng Canvas, SVG động và vật lý chuyển động mượt 60fps — sẵn sàng đồng hành cùng đội ngũ kỹ thuật và khách hàng.',
-      en: 'Crafting bespoke 60fps interactive scrollytelling experiences with Canvas, dynamic SVG, and tactile motion — ready for engineering teams and freelance clients.',
+      vi: 'Chế tác các trang flagship scrollytelling và phòng trưng bày 3D tương tác sâu bằng Three.js WebGL, Canvas, SVG động và vật lý chuyển động mượt 60fps — sẵn sàng đồng hành cùng đội ngũ kỹ thuật và khách hàng.',
+      en: 'Crafting bespoke 3D galleries and 60fps interactive scrollytelling experiences with Three.js WebGL, Canvas, dynamic SVG, and tactile motion — ready for engineering teams and freelance clients.',
     },
-    tags: ['Canvas 60fps', 'GSAP', 'Motion', 'Cloudflare Workers'],
+    tags: ['Three.js / WebGL', 'Canvas 60fps', 'GSAP', 'Motion', 'Cloudflare Workers'],
   },
 ];
 

@@ -1,9 +1,9 @@
 export const PROJECT_SCREENSHOT_SLUGS = [
   'alba-34',
-  'kobo',
+  'nailplus',
   'dtst-passport',
   'law-office',
-  'nailplus',
+  'kobo',
   'gymday',
   'prm393-studio',
   'dtst-landing',

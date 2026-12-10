@@ -12,7 +12,7 @@
     <style>
       @page {
         size: A4 portrait;
-        margin: 8.5mm 12mm 8mm 12mm;
+        margin: 7.5mm 12mm 7mm 12mm;
       }
       * {
         box-sizing: border-box;
@@ -23,8 +23,8 @@
         font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
         color: #141923;
         background: #ffffff;
-        font-size: 8.45pt;
-        line-height: 1.36;
+        font-size: 8.2pt;
+        line-height: 1.32;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -37,8 +37,8 @@
       }
       header {
         border-bottom: 2px solid #183059;
-        padding-bottom: 6px;
-        margin-bottom: 7.5px;
+        padding-bottom: 5.5px;
+        margin-bottom: 6.5px;
       }
       .header-top {
         display: flex;
@@ -68,35 +68,37 @@
       }
       .contact-row {
         display: flex;
-        flex-wrap: wrap;
-        gap: 3px 8px;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0 6px;
         margin-top: 5px;
-        font-size: 7.9pt;
+        font-size: 7.45pt;
         color: #334155;
+        white-space: nowrap;
       }
       .contact-row span.sep {
         color: #cbd5e1;
       }
       section {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
       }
       h2 {
         font-family: "Bricolage Grotesque", "Be Vietnam Pro", sans-serif;
-        font-size: 9.2pt;
+        font-size: 9pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: #183059;
         border-bottom: 1px solid #cbd5e1;
         padding-bottom: 1.5px;
-        margin-bottom: 4.5px;
+        margin-bottom: 4px;
       }
       .summary {
         color: #1e293b;
-        font-size: 8.4pt;
+        font-size: 8.2pt;
       }
       .entry {
-        margin-bottom: 5px;
+        margin-bottom: 4.5px;
       }
       .entry:last-child {
         margin-bottom: 0;
@@ -139,7 +141,7 @@
         margin-bottom: 0;
       }
       .project-item {
-        margin-bottom: 4.5px;
+        margin-bottom: 3.8px;
       }
       .project-item:last-child {
         margin-bottom: 0;
@@ -215,9 +217,9 @@
       <h2>Professional Summary</h2>
       <p class="summary">
         Software Engineering undergraduate at FPT University (Expected 2026) with enterprise OJT internship experience at
-        <strong>FPT Software Can Tho</strong> and <strong>9 live deployed web applications</strong> across Cloudflare Workers,
-        Vercel, and GitHub Pages. Specialized in <strong>React 19, TypeScript, Next.js, Tailwind CSS, Node.js/Express, and MongoDB</strong>,
-        combining reliable full-stack engineering with smooth 60fps interactive UI craftsmanship.
+        <strong>FPT Software Can Tho</strong> and <strong>10 live deployed web applications</strong> across Cloudflare Workers,
+        Vercel, and GitHub Pages. Specialized in <strong>React 19, TypeScript, Next.js, Tailwind CSS, Three.js/WebGL, Node.js/Express, and MongoDB</strong>,
+        combining reliable full-stack engineering with smooth 3D &amp; 60fps interactive UI craftsmanship.
       </p>
     </section>
 
@@ -247,7 +249,7 @@
           <span class="entry-date">Jun 2026 – Present</span>
         </div>
         <ul>
-          <li>Delivered and deployed 9 production web projects spanning full-stack tourism systems, dual-theme corporate sites, PWAs, and 60fps scrollytelling flagships.</li>
+          <li>Delivered and deployed 10 production web projects spanning full-stack tourism systems, Three.js 3D WebGL galleries, dual-theme corporate sites, PWAs, and 60fps scrollytelling flagships.</li>
           <li>Implemented automated unit and component testing (Vitest, Testing Library, Playwright), WCAG 2.2 AA contrast compliance, and bilingual VI/EN architecture.</li>
         </ul>
       </div>
@@ -259,8 +261,8 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
-            <span class="entry-title">Dong Thap Go — Smart Tourism &amp; Digital Experience Passport</span>
-            <span class="tech-inline"> · React 19, TypeScript, Tailwind 4, Node.js, Express 5, MongoDB</span>
+            <span class="entry-title">Dong Thap Go — Smart Tourism &amp; Digital Passport</span>
+            <span class="tech-inline"> · React 19, TS, Tailwind 4, Node.js, Express 5, MongoDB</span>
           </div>
           <div class="project-links">
             <a href="https://dongthapgo.com">Live</a> · <a href="https://github.com/thinh-raccoon-dev/DTST_Plan_3">GitHub</a>
@@ -275,8 +277,23 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
+            <span class="entry-title">Solène — Pearl Rituals (3D Nail &amp; Botanical Spa Gallery)</span>
+            <span class="tech-inline"> · Three.js (WebGL), Vanilla JS, WAAPI, Canvas, CSS3</span>
+          </div>
+          <div class="project-links">
+            <a href="https://nailplus.vercel.app/">Live</a> · <a href="https://github.com/thinh-raccoon-dev/nail_plus">GitHub</a>
+          </div>
+        </div>
+        <ul>
+          <li>Built a zero-framework Three.js r160 WebGL curved 3D museum gallery (60 frames, Canvas serif plaques, inertial glide) with WAAPI page transitions, Cmd+K search, live USD/AUD/CAD switching, and a slide-over booking drawer.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="entry-head">
+          <div>
             <span class="entry-title">ALBA 34 &amp; KŌBŌ — Interactive 60fps Scrollytelling Flagships</span>
-            <span class="tech-inline"> · Vanilla JS (ES Modules), HTML5 Canvas, Dynamic SVG, CSS3</span>
+            <span class="tech-inline"> · Vanilla JS, Canvas, Dynamic SVG, CSS3</span>
           </div>
           <div class="project-links">
             <a href="https://thinh-raccoon-dev.github.io/TheBuild/">ALBA 34</a> · <a href="https://thinh-raccoon-dev.github.io/KOBO/">KŌBŌ</a>
@@ -305,8 +322,8 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
-            <span class="entry-title">GymDay 2027 (Health PWA) &amp; PRM393 Exam Studio (EdTech)</span>
-            <span class="tech-inline"> · React 19, TypeScript, Recharts, Vitest, PWA / JS</span>
+            <span class="entry-title">GymDay 2027 (Health PWA) &amp; PRM393 Exam Studio</span>
+            <span class="tech-inline"> · React 19, TS, Recharts, Vitest, PWA / JS</span>
           </div>
           <div class="project-links">
             <a href="https://gymday-alpha.vercel.app/">GymDay</a> · <a href="https://thinh-raccoon-dev.github.io/-nPRM393/">PRM393</a>
@@ -321,7 +338,7 @@
     <section>
       <h2>Technical Skills</h2>
       <div class="skills-grid">
-        <div><span class="skill-label">Frontend &amp; UI:</span> React 19, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS 4, GSAP, Motion, Canvas, SVG, Responsive &amp; Accessible UI</div>
+        <div><span class="skill-label">Frontend &amp; UI:</span> React 19, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS 4, Three.js (WebGL), GSAP, Motion, Canvas, SVG, Responsive &amp; A11y</div>
         <div><span class="skill-label">Backend &amp; Data:</span> Node.js, Express 5, MongoDB, Mongoose, RESTful APIs, JWT Authentication, Zod Validation, State Management (Zustand)</div>
         <div><span class="skill-label">Tools, Testing &amp; Cloud:</span> Vite, Git / GitHub, Vitest, Testing Library, Playwright, Cloudflare Workers, Vercel, GitHub Pages, Agile/Scrum, Flutter &amp; Dart</div>
       </div>

@@ -12,7 +12,7 @@
     <style>
       @page {
         size: A4 portrait;
-        margin: 8.5mm 12mm 8mm 12mm;
+        margin: 7.5mm 12mm 7mm 12mm;
       }
       * {
         box-sizing: border-box;
@@ -23,8 +23,8 @@
         font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
         color: #141923;
         background: #ffffff;
-        font-size: 8.3pt;
-        line-height: 1.36;
+        font-size: 8.05pt;
+        line-height: 1.32;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -34,8 +34,8 @@
       }
       header {
         border-bottom: 2px solid #183059;
-        padding-bottom: 6px;
-        margin-bottom: 7.5px;
+        padding-bottom: 5.5px;
+        margin-bottom: 6.5px;
       }
       .header-top {
         display: flex;
@@ -65,35 +65,37 @@
       }
       .contact-row {
         display: flex;
-        flex-wrap: wrap;
-        gap: 3px 8px;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0 6px;
         margin-top: 5px;
-        font-size: 7.85pt;
+        font-size: 7.45pt;
         color: #334155;
+        white-space: nowrap;
       }
       .contact-row span.sep {
         color: #cbd5e1;
       }
       section {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
       }
       h2 {
         font-family: "Bricolage Grotesque", "Be Vietnam Pro", sans-serif;
-        font-size: 9pt;
+        font-size: 8.8pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: #183059;
         border-bottom: 1px solid #cbd5e1;
         padding-bottom: 1.5px;
-        margin-bottom: 4.5px;
+        margin-bottom: 4px;
       }
       .summary {
         color: #1e293b;
-        font-size: 8.25pt;
+        font-size: 8.05pt;
       }
       .entry {
-        margin-bottom: 5px;
+        margin-bottom: 4.5px;
       }
       .entry:last-child {
         margin-bottom: 0;
@@ -136,7 +138,7 @@
         margin-bottom: 0;
       }
       .project-item {
-        margin-bottom: 4.5px;
+        margin-bottom: 3.8px;
       }
       .project-item:last-child {
         margin-bottom: 0;
@@ -212,9 +214,9 @@
       <h2>Tóm Tắt Năng Lực</h2>
       <p class="summary">
         Sinh viên năm cuối Kỹ thuật Phần mềm ĐH FPT (dự kiến tốt nghiệp 2026) có kinh nghiệm thực tập OJT tại
-        <strong>FPT Software — CN Cần Thơ</strong> cùng <strong>9 sản phẩm web chạy thực tế</strong> trên Cloudflare Workers,
-        Vercel và GitHub Pages. Thế mạnh về <strong>React 19, TypeScript, Next.js, Tailwind CSS, Node.js/Express và MongoDB</strong>,
-        kết hợp tư duy hệ thống full-stack chỉn chu với trải nghiệm giao diện tương tác mượt 60fps.
+        <strong>FPT Software — CN Cần Thơ</strong> cùng <strong>10 sản phẩm web chạy thực tế</strong> trên Cloudflare Workers,
+        Vercel và GitHub Pages. Thế mạnh về <strong>React 19, TypeScript, Next.js, Tailwind CSS, Three.js/WebGL, Node.js/Express và MongoDB</strong>,
+        kết hợp tư duy hệ thống full-stack chỉn chu với trải nghiệm giao diện tương tác 3D &amp; 60fps.
       </p>
     </section>
 
@@ -244,7 +246,7 @@
           <span class="entry-date">06/2026 – Hiện tại</span>
         </div>
         <ul>
-          <li>Thiết kế, lập trình và triển khai 9 sản phẩm web chạy live từ hệ thống du lịch full-stack, website doanh nghiệp hai giao diện, PWA đến landing page scrollytelling 60fps.</li>
+          <li>Thiết kế, lập trình và triển khai 10 sản phẩm web chạy live từ hệ thống du lịch full-stack, phòng trưng bày 3D WebGL, website doanh nghiệp hai giao diện, PWA đến landing page scrollytelling 60fps.</li>
           <li>Áp dụng kiểm thử tự động (Vitest, Testing Library, Playwright), tiêu chuẩn tương phản WCAG 2.2 AA và song ngữ Việt/Anh.</li>
         </ul>
       </div>
@@ -256,8 +258,8 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
-            <span class="entry-title">Đồng Tháp Go — Nền tảng Du lịch Thông minh &amp; Hộ chiếu số</span>
-            <span class="tech-inline"> · React 19, TypeScript, Tailwind 4, Node.js, Express 5, MongoDB</span>
+            <span class="entry-title">Đồng Tháp Go — Du lịch Thông minh &amp; Hộ chiếu số</span>
+            <span class="tech-inline"> · React 19, TS, Tailwind 4, Node.js, Express 5, MongoDB</span>
           </div>
           <div class="project-links">
             <a href="https://dongthapgo.com">Live</a> · <a href="https://github.com/thinh-raccoon-dev/DTST_Plan_3">GitHub</a>
@@ -272,8 +274,23 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
-            <span class="entry-title">ALBA 34 &amp; KŌBŌ — Landing Page Tương tác Scrollytelling 60fps</span>
-            <span class="tech-inline"> · Vanilla JS (ES Modules), Canvas, SVG động, CSS3</span>
+            <span class="entry-title">Solène — Pearl Rituals (Phòng trưng bày 3D Nail &amp; Spa)</span>
+            <span class="tech-inline"> · Three.js (WebGL), Vanilla JS, WAAPI, Canvas, CSS3</span>
+          </div>
+          <div class="project-links">
+            <a href="https://nailplus.vercel.app/">Live</a> · <a href="https://github.com/thinh-raccoon-dev/nail_plus">GitHub</a>
+          </div>
+        </div>
+        <ul>
+          <li>Xây dựng phòng trưng bày 3D cong bằng Three.js r160 WebGL (60 khung trưng bày, chú thích Canvas, cuộn quán tính), chuyển cảnh WAAPI, tìm kiếm Cmd+K, đổi tiền tệ USD/AUD/CAD và ngăn đặt lịch trượt ngang.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">ALBA 34 &amp; KŌBŌ — Landing Page Scrollytelling 60fps</span>
+            <span class="tech-inline"> · Vanilla JS, Canvas, SVG động, CSS3</span>
           </div>
           <div class="project-links">
             <a href="https://thinh-raccoon-dev.github.io/TheBuild/">ALBA 34</a> · <a href="https://thinh-raccoon-dev.github.io/KOBO/">KŌBŌ</a>
@@ -302,8 +319,8 @@
       <div class="project-item">
         <div class="entry-head">
           <div>
-            <span class="entry-title">GymDay 2027 (PWA Sức khỏe) &amp; PRM393 Exam Studio (Ôn thi FPT)</span>
-            <span class="tech-inline"> · React 19, TypeScript, Recharts, Vitest, PWA / JS</span>
+            <span class="entry-title">GymDay 2027 (PWA Sức khỏe) &amp; PRM393 Exam Studio</span>
+            <span class="tech-inline"> · React 19, TS, Recharts, Vitest, PWA / JS</span>
           </div>
           <div class="project-links">
             <a href="https://gymday-alpha.vercel.app/">GymDay</a> · <a href="https://thinh-raccoon-dev.github.io/-nPRM393/">PRM393</a>
@@ -318,7 +335,7 @@
     <section>
       <h2>Kỹ Năng Kỹ Thuật</h2>
       <div class="skills-grid">
-        <div><span class="skill-label">Frontend &amp; UI:</span> React 19, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS 4, GSAP, Motion, Canvas, SVG, Responsive &amp; A11y</div>
+        <div><span class="skill-label">Frontend &amp; UI:</span> React 19, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS 4, Three.js (WebGL), GSAP, Motion, Canvas, SVG, Responsive &amp; A11y</div>
         <div><span class="skill-label">Backend &amp; Dữ liệu:</span> Node.js, Express 5, MongoDB, Mongoose, RESTful API, Xác thực JWT, Zod Validation, Quản lý state (Zustand)</div>
         <div><span class="skill-label">Công cụ, Kiểm thử &amp; Cloud:</span> Vite, Git / GitHub, Vitest, Testing Library, Playwright, Cloudflare Workers, Vercel, GitHub Pages, Agile/Scrum, Flutter &amp; Dart</div>
       </div>

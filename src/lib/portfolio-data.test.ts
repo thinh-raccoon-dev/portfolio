@@ -46,10 +46,10 @@ describe('Portfolio domain data integrity', () => {
     const liveUrls = PROJECTS.map((p) => p.liveUrl);
     expect(liveUrls).toEqual([
       'https://thinh-raccoon-dev.github.io/TheBuild/',
-      'https://thinh-raccoon-dev.github.io/KOBO/',
+      'https://nailplus.vercel.app/',
       'https://dongthapgo.com',
       'https://law-office-alpha.vercel.app/',
-      'https://nailplus.vercel.app/',
+      'https://thinh-raccoon-dev.github.io/KOBO/',
       'https://gymday-alpha.vercel.app/',
       'https://thinh-raccoon-dev.github.io/-nPRM393/',
       'https://dtst-landing-page.vercel.app',
@@ -57,7 +57,12 @@ describe('Portfolio domain data integrity', () => {
       'https://thinh-raccoon-dev.github.io/RimberioCoffee/',
     ]);
 
-    expect(PROJECTS.filter((p) => p.tier === 'flagship')).toHaveLength(4);
+    expect(PROJECTS.filter((p) => p.tier === 'flagship').map((p) => p.id)).toEqual([
+      'alba-34',
+      'nailplus',
+      'dtst-passport',
+      'law-office',
+    ]);
     expect(PROJECTS.filter((p) => p.tier === 'more')).toHaveLength(6);
     expect(PROJECTS.find((p) => p.id === 'anivsub')).toBeUndefined();
 
@@ -89,7 +94,7 @@ describe('Portfolio domain data integrity', () => {
 
   it('filters Tier 2 index tabs cleanly without any empty tab', () => {
     expect(filterIndexProjects(PROJECTS, 'more').map((p) => p.id)).toEqual([
-      'nailplus',
+      'kobo',
       'gymday',
       'prm393-studio',
       'dtst-landing',

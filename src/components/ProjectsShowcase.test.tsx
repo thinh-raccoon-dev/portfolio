@@ -40,11 +40,13 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
     const deployedIndex = screen.getByTestId('deployed-index');
 
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
+    expect(within(flagshipDeck).getByText(/Solène — Pearl Rituals/i)).toBeInTheDocument();
     expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
-    expect(within(deployedIndex).getByText(/Solène — Pearl Rituals/i)).toBeInTheDocument();
+    expect(within(deployedIndex).getByText(/KŌBŌ Flagship Store/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText(/GymDay/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText('PRM393 Exam Studio')).toBeInTheDocument();
     expect(within(deployedIndex).queryByText('ALBA 34 — TheBuild')).not.toBeInTheDocument();
+    expect(within(deployedIndex).queryByText(/Solène — Pearl Rituals/i)).not.toBeInTheDocument();
 
     // Switch through every filter tab and assert Tier 1 remains strictly 4 cards
     await user.click(screen.getByRole('tab', { name: /Tất cả/i }));
