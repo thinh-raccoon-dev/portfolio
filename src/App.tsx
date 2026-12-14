@@ -7,12 +7,14 @@ import { RaccoonTailProgress } from './components/layout/RaccoonTailProgress';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
+import { KineticMarquee } from './components/sections/KineticMarquee';
 import { AboutJourney } from './components/sections/AboutJourney';
 import { ProjectsShowcase } from './components/sections/ProjectsShowcase';
 import { SkillsWorkbench } from './components/sections/SkillsWorkbench';
 import { ServicesWorkflow } from './components/sections/ServicesWorkflow';
 import { ContactLaunchpad } from './components/sections/ContactLaunchpad';
 import { ProjectModal } from './components/ui/ProjectModal';
+import { SignatureCurtain } from './components/ui/SignatureCurtain';
 import { Toast } from './components/ui/Toast';
 
 const SECTION_IDS = ['top', 'about', 'projects', 'skills', 'services', 'contact'] as const;
@@ -22,7 +24,12 @@ function PortfolioShell() {
   const [contactIntent, setContactIntent] = useState<ServiceIntentId>('landing');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string | undefined>(undefined);
+  const [introReady, setIntroReady] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+
+  const handleRevealStart = useCallback(() => {
+    setIntroReady(true);
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -75,10 +82,12 @@ function PortfolioShell() {
 
   return (
     <SmoothScroll>
+      <SignatureCurtain onRevealStart={handleRevealStart} />
       <RaccoonTailProgress />
       <Navbar activeSection={activeSection} />
       <main>
-        <Hero />
+        <Hero introReady={introReady} />
+        <KineticMarquee />
         <AboutJourney />
         <ProjectsShowcase onSelectProject={setActiveProject} />
         <SkillsWorkbench onSelectProject={setActiveProject} />

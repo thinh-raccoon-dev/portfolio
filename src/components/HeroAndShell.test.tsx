@@ -5,6 +5,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { LanguageProvider } from '../context/LanguageContext';
 import { Navbar } from './layout/Navbar';
 import { Hero } from './sections/Hero';
+import { KineticMarquee } from './sections/KineticMarquee';
 import { RaccoonTailProgress } from './layout/RaccoonTailProgress';
 
 function renderShell() {
@@ -14,6 +15,7 @@ function renderShell() {
         <RaccoonTailProgress />
         <Navbar />
         <Hero />
+        <KineticMarquee />
       </LanguageProvider>
     </ThemeProvider>
   );
@@ -68,7 +70,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     expect(cvEnLink.getAttribute('href')).toContain('cv/Lai-Van-Thinh-CV-EN.pdf');
   });
 
-  it('respects prefers-reduced-motion without starting continuous requestAnimationFrame canvas loops', () => {
+  it('respects prefers-reduced-motion without starting continuous requestAnimationFrame loops across Hero and KineticMarquee', () => {
     const rafSpy = vi.spyOn(window, 'requestAnimationFrame');
     vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
       matches: query.includes('prefers-reduced-motion'),
@@ -82,6 +84,9 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     }));
 
     renderShell();
+    expect(screen.getByTestId('studio-atmosphere')).toBeInTheDocument();
+    expect(screen.getByTestId('kinetic-marquee')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/web thật sáng tạo\./i);
     expect(rafSpy).not.toHaveBeenCalled();
   });
 });
