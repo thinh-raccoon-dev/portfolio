@@ -1,6 +1,7 @@
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PROFILE } from '../../data/profile';
+import { MagneticButton } from '../ui/MagneticButton';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -18,13 +19,15 @@ export function Footer() {
           </p>
         </div>
 
-        <a
-          href="#top"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-        >
-          <span>{t.footer.backToTop}</span>
-          <ArrowUp className="h-3.5 w-3.5" />
-        </a>
+        <MagneticButton strength={0.85}>
+          <a
+            href="#top"
+            className="ms-sheen-btn inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+          >
+            <span>{t.footer.backToTop}</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
+        </MagneticButton>
       </div>
     </footer>
   );

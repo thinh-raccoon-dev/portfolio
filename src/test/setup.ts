@@ -3,8 +3,10 @@ import { afterAll } from 'vitest';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 afterAll(() => {
-  ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-  ScrollTrigger.disable(false);
+  if (typeof ScrollTrigger.isTouch !== 'undefined') {
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    ScrollTrigger.disable(false);
+  }
 });
 
 if (!window.matchMedia) {

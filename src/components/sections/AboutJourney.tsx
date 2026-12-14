@@ -5,6 +5,7 @@ import { Award } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { CERTIFICATIONS, JOURNEY_MILESTONES } from '../../data/profile';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
+import { SpotlightCard } from '../ui/SpotlightCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,6 +80,26 @@ export function AboutJourney() {
           );
         });
       }
+      const cards = sectionRef.current?.querySelectorAll('[data-journey-card]');
+      if (cards && cards.length > 0) {
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { y: 18, opacity: 0.45 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.52,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 86%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -120,43 +141,47 @@ export function AboutJourney() {
               ))}
             </p>
 
-            <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-              <p className="font-display text-base font-semibold text-[var(--text-primary)]">
-                {t.about.storyLead}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {t.about.storyDetail}
-              </p>
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--accent-primary)]" />
-                <h3 className="font-display text-sm font-bold text-[var(--text-primary)]">
-                  {t.about.certificatesHeading}
-                </h3>
+            <SpotlightCard className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-colors duration-200 hover:border-[var(--border-strong)]">
+              <div className="relative z-10">
+                <p className="font-display text-base font-semibold text-[var(--text-primary)]">
+                  {t.about.storyLead}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  {t.about.storyDetail}
+                </p>
               </div>
-              <ul className="mt-3.5 space-y-3">
-                {CERTIFICATIONS.map((cert) => (
-                  <li
-                    key={cert.id}
-                    className="border-l-2 border-[var(--accent-primary)]/50 pl-3 text-xs sm:text-sm"
-                  >
-                    <p className="font-semibold text-[var(--text-primary)]">
-                      {cert.title[locale]}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                      {cert.issuer[locale]} · {cert.issuedDate[locale]}
-                      {cert.credentialId ? (
-                        <span className="ml-1.5 font-mono text-[11px] text-[var(--accent-primary)]">
-                          ({cert.credentialId})
-                        </span>
-                      ) : null}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </SpotlightCard>
+
+            <SpotlightCard className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors duration-200 hover:border-[var(--border-strong)]">
+              <div className="relative z-10">
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-[var(--accent-primary)]" />
+                  <h3 className="font-display text-sm font-bold text-[var(--text-primary)]">
+                    {t.about.certificatesHeading}
+                  </h3>
+                </div>
+                <ul className="mt-3.5 space-y-3">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li
+                      key={cert.id}
+                      className="border-l-2 border-[var(--accent-primary)]/50 pl-3 text-xs sm:text-sm"
+                    >
+                      <p className="font-semibold text-[var(--text-primary)]">
+                        {cert.title[locale]}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                        {cert.issuer[locale]} · {cert.issuedDate[locale]}
+                        {cert.credentialId ? (
+                          <span className="ml-1.5 font-mono text-[11px] text-[var(--accent-primary)]">
+                            ({cert.credentialId})
+                          </span>
+                        ) : null}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SpotlightCard>
           </div>
 
           {/* Right: Self-drawing SVG timeline spine */}
@@ -194,47 +219,51 @@ export function AboutJourney() {
 
             <ol className="space-y-6">
               {JOURNEY_MILESTONES.map((milestone, idx) => (
-                <li
+                <SpotlightCard
                   key={milestone.id}
+                  as="li"
+                  data-journey-card
                   className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-6"
                 >
-                  {/* Milestone dot sitting directly on SVG spine */}
+                  {/* Milestone dot sitting directly on SVG spine (never clipped by SpotlightCard!) */}
                   <span
                     data-journey-node
                     aria-hidden="true"
-                    className="absolute -left-[35px] top-6 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-base)] sm:-left-[43px]"
+                    className="absolute -left-[35px] top-6 z-20 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-base)] sm:-left-[43px]"
                   >
                     <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
                   </span>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                      {String(idx + 1).padStart(2, '0')} · {milestone.period[locale]}
-                    </span>
-                    <span className="text-xs font-medium text-[var(--text-secondary)]">
-                      {milestone.subtitle[locale]}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
-                    {milestone.title[locale]}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {milestone.detail[locale]}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {milestone.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-secondary)]"
-                      >
-                        {tag}
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                        {String(idx + 1).padStart(2, '0')} · {milestone.period[locale]}
                       </span>
-                    ))}
+                      <span className="text-xs font-medium text-[var(--text-secondary)]">
+                        {milestone.subtitle[locale]}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-2 font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                      {milestone.title[locale]}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {milestone.detail[locale]}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {milestone.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-secondary)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </li>
+                </SpotlightCard>
               ))}
             </ol>
           </div>

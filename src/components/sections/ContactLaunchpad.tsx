@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Check,
   Copy,
@@ -22,7 +23,10 @@ import {
   copyTextSafely,
 } from '../../lib/contact';
 import { useLanguage } from '../../context/LanguageContext';
+import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 import { RaccoonMascot } from '../mascot/RaccoonMascot';
+import { SpotlightCard } from '../ui/SpotlightCard';
+import { MagneticButton } from '../ui/MagneticButton';
 
 const CHANNEL_ICONS: Record<ContactChannelId, typeof Mail> = {
   email: Mail,
@@ -48,6 +52,7 @@ export function ContactLaunchpad({
   onNotify,
 }: ContactLaunchpadProps) {
   const { locale, t } = useLanguage();
+  const reducedMotion = useReducedMotionPref();
   const [mood, setMood] = useState<MascotMood>('idle');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [senderName, setSenderName] = useState('');
@@ -135,7 +140,7 @@ export function ContactLaunchpad({
                   const isWide = channel.id === 'email';
 
                   return (
-                    <div
+                    <SpotlightCard
                       key={channel.id}
                       data-testid={`contact-channel-${channel.id}`}
                       onMouseEnter={() => setMood(channel.mood)}
@@ -144,7 +149,7 @@ export function ContactLaunchpad({
                         isWide ? 'sm:col-span-2' : ''
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="relative z-10 flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5">
                           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
                             <Icon className="h-4 w-4" />
@@ -160,11 +165,11 @@ export function ContactLaunchpad({
                         </div>
                       </div>
 
-                      <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
+                      <p className="relative z-10 mt-2.5 text-xs text-[var(--text-secondary)]">
                         {channel.hint[locale]}
                       </p>
 
-                      <div className="mt-3.5 flex items-center gap-2">
+                      <div className="relative z-10 mt-3.5 flex items-center gap-2">
                         <a
                           href={channel.href}
                           target={channel.external ? '_blank' : undefined}
@@ -200,7 +205,7 @@ export function ContactLaunchpad({
                           )}
                         </button>
                       </div>
-                    </div>
+                    </SpotlightCard>
                   );
                 })}
               </div>
@@ -232,13 +237,24 @@ export function ContactLaunchpad({
                           key={intentId}
                           type="button"
                           onClick={() => onIntentChange(intentId)}
-                          className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          className={`relative rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                             active
-                              ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]'
+                              ? 'border-[var(--accent-primary)] text-[var(--accent-primary-ink)]'
                               : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                           }`}
                         >
-                          {t.contact.intents[intentId]}
+                          {active && (
+                            <motion.span
+                              layoutId="contact-intent-pill"
+                              transition={
+                                reducedMotion
+                                  ? { duration: 0.01 }
+                                  : { type: 'spring', stiffness: 380, damping: 28 }
+                              }
+                              className="absolute inset-0 z-0 rounded-full bg-[var(--accent-primary)]"
+                            />
+                          )}
+                          <span className="relative z-10">{t.contact.intents[intentId]}</span>
                         </button>
                       );
                     })}
@@ -283,15 +299,17 @@ export function ContactLaunchpad({
               </div>
 
               <div className="mt-6 space-y-2.5">
-                <a
-                  href={gmailUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-primary-ink)] shadow-lg transition-transform hover:-translate-y-0.5 hover:brightness-105"
-                >
-                  <Mail className="h-4 w-4" />
-                  <span>{t.contact.sendGmail}</span>
-                </a>
+                <MagneticButton className="w-full" strength={0.75}>
+                  <a
+                    href={gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ms-sheen-btn inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-primary-ink)] shadow-lg transition-transform hover:-translate-y-0.5 hover:brightness-105"
+                  >
+                    <Mail className="h-4 w-4" />
+                    <span>{t.contact.sendGmail}</span>
+                  </a>
+                </MagneticButton>
 
                 <button
                   type="button"

@@ -6,6 +6,7 @@ import { SERVICES, WORKFLOW_STEPS } from '../../data/services';
 import { PROJECTS } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
+import { SpotlightCard } from '../ui/SpotlightCard';
 
 export interface ServicesWorkflowProps {
   onBookService: (intent: ServiceIntentId) => void;
@@ -40,63 +41,74 @@ export function ServicesWorkflow({ onBookService }: ServicesWorkflowProps) {
 
         {/* 3 Freelance Offering Cards */}
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {SERVICES.map((service) => (
-            <div
+          {SERVICES.map((service, idx) => (
+            <motion.div
               key={service.id}
-              className="flex flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-primary)]/60 sm:p-7"
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.48,
+                delay: reducedMotion ? 0 : idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex"
             >
-              <div>
-                <span className="inline-flex rounded-full bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                  {service.badge[locale]}
-                </span>
-
-                <h3 className="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
-                  {service.title[locale]}
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {service.summary[locale]}
-                </p>
-
-                <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
-                  {service.deliverables[locale].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-live)]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
-                <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                  {t.services.proofLabel}:{' '}
-                  <span className="text-[var(--text-secondary)]">
-                    {service.proofProjectIds
-                      .map((id) => projectNames.get(id))
-                      .filter(Boolean)
-                      .join(' · ')}
+              <SpotlightCard className="flex w-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-primary)]/60 sm:p-7">
+                <div className="relative z-10">
+                  <span className="inline-flex rounded-full bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                    {service.badge[locale]}
                   </span>
-                </p>
 
-                <button
-                  type="button"
-                  onClick={() => onBookService(service.intent)}
-                  className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
-                >
-                  <span>{t.services.bookCta}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
+                  <h3 className="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+                    {service.title[locale]}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {service.summary[locale]}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
+                    {service.deliverables[locale].map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
+                      >
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-live)]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="relative z-10 mt-6 border-t border-[var(--border-subtle)] pt-5">
+                  <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                    {t.services.proofLabel}:{' '}
+                    <span className="text-[var(--text-secondary)]">
+                      {service.proofProjectIds
+                        .map((id) => projectNames.get(id))
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => onBookService(service.intent)}
+                    className="ms-sheen-btn group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
+                  >
+                    <span>{t.services.bookCta}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
 
         {/* Interactive 4-Step Collaboration Stepper */}
-        <div className="mt-14 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+        <SpotlightCard className="mt-14 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <div className="relative z-10">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
@@ -182,7 +194,8 @@ export function ServicesWorkflow({ onBookService }: ServicesWorkflowProps) {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+          </div>
+        </SpotlightCard>
       </div>
     </section>
   );

@@ -44,9 +44,9 @@ export function Navbar({ activeSection }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md'
+          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] shadow-sm backdrop-blur-xl'
           : 'bg-transparent'
       }`}
     >
@@ -76,13 +76,24 @@ export function Navbar({ activeSection }: NavbarProps) {
               <a
                 key={item.id}
                 href={item.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]'
+                    ? 'text-[var(--accent-primary)]'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={
+                      reducedMotion
+                        ? { duration: 0.01 }
+                        : { type: 'spring', stiffness: 380, damping: 30 }
+                    }
+                    className="absolute inset-0 z-0 rounded-full border border-[var(--accent-primary)]/25 bg-[var(--accent-primary-soft)]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </a>
             );
           })}
