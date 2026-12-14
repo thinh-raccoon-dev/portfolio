@@ -105,15 +105,26 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.96, y: 12 }
             }
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={
+              reducedMotion
+                ? { duration: 0.01 }
+                : { type: 'spring', stiffness: 320, damping: 28, mass: 0.7 }
+            }
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
           >
             {/* Top visual stage */}
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-              <img
+              <motion.img
                 src={assetUrl(project.screenshotPath)}
                 alt={project.title}
+                initial={
+                  reducedMotion
+                    ? { opacity: 1 }
+                    : { clipPath: 'inset(0 0 10% 0)', scale: 1.04 }
+                }
+                animate={{ clipPath: 'inset(0 0 0% 0)', scale: 1 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full object-cover object-top"
               />
               <div
@@ -171,14 +182,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {t.projects.modalHighlights}
                 </h4>
                 <ul className="mt-3 space-y-2.5">
-                  {project.highlights[locale].map((item) => (
-                    <li
+                  {project.highlights[locale].map((item, idx) => (
+                    <motion.li
                       key={item}
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: reducedMotion ? 0 : 0.08 + idx * 0.05,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-live)]" />
                       <span>{item}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </div>
@@ -205,7 +223,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-primary-ink)] transition-transform hover:-translate-y-0.5 hover:brightness-105"
+                  className="ms-sheen-btn inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-primary-ink)] transition-transform hover:-translate-y-0.5 hover:brightness-105"
                 >
                   <span>{t.projects.openLive}</span>
                   <ExternalLink className="h-4 w-4" />

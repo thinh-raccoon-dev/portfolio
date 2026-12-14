@@ -1,4 +1,11 @@
 import '@testing-library/jest-dom/vitest';
+import { afterAll } from 'vitest';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+afterAll(() => {
+  ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  ScrollTrigger.disable(false);
+});
 
 if (!window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {
