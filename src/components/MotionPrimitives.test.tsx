@@ -1,0 +1,156 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ThemeProvider } from '../context/ThemeContext';
+import { SpotlightCard } from './ui/SpotlightCard';
+import { MagneticButton } from './ui/MagneticButton';
+import { CountUpNumber } from './ui/CountUpNumber';
+import { SignatureCurtain, CURTAIN_SESSION_KEY } from './ui/SignatureCurtain';
+
+function mockReducedMotion(enabled: boolean) {
+  vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+    matches: query.includes('prefers-reduced-motion') ? enabled : false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }));
+}
+
+describe('60fps tactile motion primitives & SignatureCurtain', () => {
+  beforeEach(() => {
+    window.sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('SignatureCurtain renders once per session, sets sessionStorage, and dismisses immediately on Escape', async () => {
+    mockReducedMotion(false);
+    const user = userEvent.setup();
+    const onRevealStart = vi.fn();
+
+    render(
+      <ThemeProvider>
+        <SignatureCurtain onRevealStart={onRevealStart} />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByTestId('signature-curtain')).toBeInTheDocument();
+    expect(screen.getByText('Thinh.Raccoon.Dev')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(onRevealStart).toHaveBeenCalledTimes(1);
+    expect(window.sessionStorage.getItem(CURTAIN_SESSION_KEY)).toBe('1');
+  });
+
+  it('SignatureCurtain skips immediately on repeat session visits', () => {
+    mockReducedMotion(false);
+    window.sessionStorage.setItem(CURTAIN_SESSION_KEY, '1');
+    const onRevealStart = vi.fn();
+
+    render(
+      <ThemeProvider>
+        <SignatureCurtain onRevealStart={onRevealStart} />
+      </ThemeProvider>
+    );
+
+    expect(screen.queryByTestId('signature-curtain')).not.toBeInTheDocument();
+    expect(onRevealStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('SignatureCurtain bypasses completely under prefers-reduced-motion', () => {
+    mockReducedMotion(true);
+    const onRevealStart = vi.fn();
+
+    render(
+      <ThemeProvider>
+        <SignatureCurtain onRevealStart={onRevealStart} />
+      </ThemeProvider>
+    );
+
+    expect(screen.queryByTestId('signature-curtain')).not.toBeInTheDocument();
+    expect(onRevealStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('SignatureCurtain survives restricted sessionStorage without throwing', async () => {
+    mockReducedMotion(false);
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    const onRevealStart = vi.fn();
+
+    render(
+      <ThemeProvider>
+        <SignatureCurtain onRevealStart={onRevealStart} />
+      </ThemeProvider>
+    );
+
+    const curtain = screen.getByTestId('signature-curtain');
+    fireEvent.click(curtain);
+    expect(onRevealStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('SpotlightCard preserves outer overflow for outside markers and writes CSS spotlight vars on pointermove', () => {
+    mockReducedMotion(false);
+    render(
+      <SpotlightCard data-testid="spot-card" accentRgb="56, 189, 248" className="rounded-2xl">
+        <span>Card Body</span>
+      </SpotlightCard>
+    );
+
+    const card = screen.getByTestId('spot-card');
+    expect(card.className).not.toContain('overflow-hidden');
+    expect(card.style.getPropertyValue('--spot-rgb')).toBe('56, 189, 248');
+
+    vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 50,
+      width: 300,
+      height: 200,
+      right: 400,
+      bottom: 250,
+      x: 100,
+      y: 50,
+      toJSON: () => ({}),
+    });
+
+    fireEvent(
+      card,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 160, clientY: 110 })
+    );
+    expect(card.style.getPropertyValue('--spot-x')).toBe('60px');
+    expect(card.style.getPropertyValue('--spot-y')).toBe('60px');
+  });
+
+  it('CountUpNumber renders final value immediately with zero requestAnimationFrame under prefers-reduced-motion', () => {
+    mockReducedMotion(true);
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame');
+
+    render(<CountUpNumber value={10} active />);
+    expect(screen.getByText('10')).toBeInTheDocument();
+    expect(rafSpy).not.toHaveBeenCalled();
+  });
+
+  it('MagneticButton keeps child anchor/button interactive and focusable', async () => {
+    mockReducedMotion(false);
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+
+    render(
+      <MagneticButton>
+        <button type="button" onClick={onClick}>
+          Launch
+        </button>
+      </MagneticButton>
+    );
+
+    const btn = screen.getByRole('button', { name: 'Launch' });
+    await user.click(btn);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
