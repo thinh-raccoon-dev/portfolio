@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { ServiceIntentId } from '../../types/portfolio';
 import { SERVICES, WORKFLOW_STEPS } from '../../data/services';
 import { PROJECTS } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
-import { SpotlightCard } from '../ui/SpotlightCard';
+import { FadeIn } from '../ui/FadeIn';
 
 export interface ServicesWorkflowProps {
   onBookService: (intent: ServiceIntentId) => void;
@@ -23,102 +23,109 @@ export function ServicesWorkflow({ onBookService }: ServicesWorkflowProps) {
   );
 
   const activeStep = WORKFLOW_STEPS[activeStepIdx];
+  const monumentalHeading = locale === 'vi' ? 'Services' : 'Services';
 
   return (
     <section
       id="services"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-28"
+      className="relative rounded-t-[40px] bg-[#FFFFFF] px-5 pb-32 pt-20 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:pb-40 sm:pt-24 md:rounded-t-[60px] md:px-10 md:pb-48 md:pt-32"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            {t.services.sectionTitle}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-            {t.services.sectionSubtitle}
-          </p>
-        </div>
-
-        {/* 3 Freelance Offering Cards */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {SERVICES.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.48,
-                delay: reducedMotion ? 0 : idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex"
+      <div className="mx-auto max-w-5xl">
+        <FadeIn delay={0} y={40}>
+          <div className="mb-14 text-center sm:mb-20 md:mb-24">
+            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0C0C0C]/55">
+              {t.services.sectionTitle}
+            </p>
+            <h2
+              className="text-center font-display font-black uppercase leading-none tracking-tight text-[#0C0C0C]"
+              style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
             >
-              <SpotlightCard className="flex w-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-primary)]/60 sm:p-7">
-                <div className="relative z-10">
-                  <span className="inline-flex rounded-full bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-primary)]">
+              {monumentalHeading}
+            </h2>
+          </div>
+        </FadeIn>
+
+        {/* Monumental Editorial Numbered Rows on Pure White Sheet */}
+        <div className="border-t border-[#0C0C0C]/15">
+          {SERVICES.map((service, idx) => (
+            <FadeIn key={service.id} delay={idx * 0.1} y={24}>
+              <div className="flex flex-col gap-6 border-b border-[#0C0C0C]/15 py-8 sm:flex-row sm:items-start sm:justify-between sm:gap-10 sm:py-10 md:py-12">
+                <div className="flex items-baseline justify-between sm:block sm:w-[210px] sm:shrink-0">
+                  <span
+                    className="font-display font-black leading-[0.86] tracking-tight text-[#0C0C0C]"
+                    style={{ fontSize: 'clamp(3.2rem, 10vw, 136px)' }}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="rounded-full border border-[#0C0C0C]/20 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0C0C0C]/75 sm:mt-3 sm:inline-block">
                     {service.badge[locale]}
                   </span>
+                </div>
 
-                  <h3 className="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+                <div className="flex-1">
+                  <h3
+                    className="font-display font-medium uppercase leading-tight tracking-tight text-[#0C0C0C]"
+                    style={{ fontSize: 'clamp(1.2rem, 2.2vw, 2.1rem)' }}
+                  >
                     {service.title[locale]}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p
+                    className="mt-3 max-w-2xl font-light leading-relaxed text-[#0C0C0C]/65"
+                    style={{ fontSize: 'clamp(0.92rem, 1.55vw, 1.22rem)' }}
+                  >
                     {service.summary[locale]}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {service.deliverables[locale].map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
+                        className="rounded-full bg-[#0C0C0C]/[0.05] px-3.5 py-1.5 text-xs font-normal text-[#0C0C0C]/80"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-live)]" />
-                        <span>{item}</span>
+                        {item}
                       </li>
                     ))}
                   </ul>
-                </div>
 
-                <div className="relative z-10 mt-6 border-t border-[var(--border-subtle)] pt-5">
-                  <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                    {t.services.proofLabel}:{' '}
-                    <span className="text-[var(--text-secondary)]">
-                      {service.proofProjectIds
-                        .map((id) => projectNames.get(id))
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </span>
-                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <p className="font-mono text-xs text-[#0C0C0C]/55">
+                      {t.services.proofLabel}:{' '}
+                      <span className="font-semibold text-[#0C0C0C]/85">
+                        {service.proofProjectIds
+                          .map((id) => projectNames.get(id))
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    </p>
 
-                  <button
-                    type="button"
-                    onClick={() => onBookService(service.intent)}
-                    className="ms-sheen-btn group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
-                  >
-                    <span>{t.services.bookCta}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => onBookService(service.intent)}
+                      className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0C0C0C] bg-[#0C0C0C] px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-transparent hover:text-[#0C0C0C] sm:text-sm"
+                    >
+                      <span>{t.services.bookCta}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
                 </div>
-              </SpotlightCard>
-            </motion.div>
+              </div>
+            </FadeIn>
           ))}
         </div>
 
-        {/* Interactive 4-Step Collaboration Stepper */}
-        <SpotlightCard className="mt-14 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-          <div className="relative z-10">
+        {/* 4-Step Collaboration Stepper styled in crisp monochrome on the White Sheet */}
+        <div className="mt-16 rounded-[36px] border border-[#0C0C0C]/15 bg-[#F5F5F7] p-6 sm:p-8 md:p-10">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h3 className="font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-[#0C0C0C] sm:text-2xl">
                 {t.services.workflowHeading}
               </h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm font-light text-[#0C0C0C]/65">
                 {t.services.workflowSubtitle}
               </p>
             </div>
-            <span className="font-mono text-xs text-[var(--accent-primary)]">
+            <span className="font-mono text-xs font-bold text-[#0C0C0C]">
               {activeStep.number} / 04
             </span>
           </div>
@@ -139,63 +146,55 @@ export function ServicesWorkflow({ onBookService }: ServicesWorkflowProps) {
                   onClick={() => setActiveStepIdx(idx)}
                   className={`relative rounded-2xl border p-4 text-left transition-colors ${
                     isSelected
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-base)]/50 hover:border-[var(--border-strong)]'
+                      ? 'border-[#0C0C0C] bg-[#0C0C0C] text-white'
+                      : 'border-[#0C0C0C]/15 bg-white text-[#0C0C0C] hover:border-[#0C0C0C]/40'
                   }`}
                 >
-                  <span className="block font-mono text-xs font-bold text-[var(--accent-primary)]">
+                  <span
+                    className={`block font-mono text-xs font-bold ${
+                      isSelected ? 'text-[#FF9640]' : 'text-[#0C0C0C]/55'
+                    }`}
+                  >
                     {step.number}
                   </span>
-                  <span className="mt-1 block font-display text-sm font-semibold text-[var(--text-primary)]">
+                  <span className="mt-1 block font-display text-sm font-semibold">
                     {step.title[locale]}
                   </span>
-                  {isSelected && (
-                    <motion.span
-                      layoutId="workflow-step-indicator"
-                      transition={
-                        reducedMotion
-                          ? { duration: 0.01 }
-                          : { type: 'spring', stiffness: 380, damping: 28 }
-                      }
-                      className="absolute bottom-0 left-3 right-3 h-1 rounded-t-full bg-[var(--accent-primary)]"
-                    />
-                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-6 min-h-[120px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 p-5 sm:p-6">
+          <div className="mt-5 min-h-[115px] overflow-hidden rounded-2xl border border-[#0C0C0C]/10 bg-white p-5 sm:p-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep.number}
                 initial={
                   reducedMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, clipPath: 'inset(0 18% 0 0)', x: 12 }
+                    : { opacity: 0, clipPath: 'inset(0 16% 0 0)', x: 10 }
                 }
                 animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)', x: 0 }}
                 exit={
                   reducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, clipPath: 'inset(0 0 0 18%)', x: -12 }
+                    : { opacity: 0, clipPath: 'inset(0 0 0 16%)', x: -10 }
                 }
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h4 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                <h4 className="font-display text-lg font-bold text-[#0C0C0C]">
                   {activeStep.number}. {activeStep.title[locale]}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                <p className="mt-2 text-sm font-light leading-relaxed text-[#0C0C0C]/75 sm:text-base">
                   {activeStep.summary[locale]}
                 </p>
-                <p className="mt-3 font-mono text-xs font-medium text-[var(--accent-live)]">
+                <p className="mt-3 font-mono text-xs font-semibold text-[#046C4E]">
                   {activeStep.deliverable[locale]}
                 </p>
               </motion.div>
             </AnimatePresence>
           </div>
-          </div>
-        </SpotlightCard>
+        </div>
       </div>
     </section>
   );

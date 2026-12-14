@@ -1,329 +1,167 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ArrowDownRight, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDownRight, FileDown } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { PROFILE } from '../../data/profile';
 import { PROJECTS } from '../../data/projects';
 import { assetUrl } from '../../lib/assets';
-import { useCoarsePointer, useReducedMotionPref } from '../../hooks/useReducedMotionPref';
-import { StudioAtmosphere } from '../mascot/StudioAtmosphere';
 import { RaccoonMascot } from '../mascot/RaccoonMascot';
-import { MagneticButton } from '../ui/MagneticButton';
-import { CountUpNumber } from '../ui/CountUpNumber';
+import { FadeIn } from '../ui/FadeIn';
+import { Magnet } from '../ui/Magnet';
+import { ContactButton } from '../ui/ContactButton';
 
 export interface HeroProps {
   introReady?: boolean;
 }
 
-export function Hero({ introReady = true }: HeroProps) {
+export function Hero(_props: HeroProps) {
   const { locale, t } = useLanguage();
   const { theme } = useTheme();
-  const reducedMotion = useReducedMotionPref();
-  const coarsePointer = useCoarsePointer();
-
   const [sealHovered, setSealHovered] = useState(false);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
 
-  const allowInteractive = !reducedMotion && !coarsePointer;
-
-  // Zero-re-render spring motion values for multi-layer 3D portrait parallax
-  const normX = useMotionValue(0);
-  const normY = useMotionValue(0);
-  const springX = useSpring(normX, { stiffness: 210, damping: 22, mass: 0.65 });
-  const springY = useSpring(normY, { stiffness: 210, damping: 22, mass: 0.65 });
-
-  const rotateX = useTransform(springY, [-0.5, 0.5], [9, -9]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-11, 11]);
-  const captionX = useTransform(springX, [-0.5, 0.5], [-6, 6]);
-  const captionY = useTransform(springY, [-0.5, 0.5], [-4, 4]);
-  const sealX = useTransform(springX, [-0.5, 0.5], [12, -12]);
-  const sealY = useTransform(springY, [-0.5, 0.5], [9, -9]);
-
-  const handleHeroPointerMove = (e: ReactPointerEvent<HTMLElement>) => {
-    if (!allowInteractive || !glowRef.current) return;
-    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.round(e.clientX - rect.left);
-    const y = Math.round(e.clientY - rect.top);
-    glowRef.current.style.setProperty('--hero-x', `${x}px`);
-    glowRef.current.style.setProperty('--hero-y', `${y}px`);
-  };
-
-  const handleCardPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!allowInteractive || !cardRef.current) return;
-    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / (rect.width || 1);
-    const py = (e.clientY - rect.top) / (rect.height || 1);
-    normX.set(Math.max(-0.5, Math.min(0.5, px - 0.5)));
-    normY.set(Math.max(-0.5, Math.min(0.5, py - 0.5)));
-    cardRef.current.style.setProperty('--spot-x', `${Math.round(px * 100)}%`);
-    cardRef.current.style.setProperty('--spot-y', `${Math.round(py * 100)}%`);
-  };
-
-  const handleCardPointerLeave = () => {
-    normX.set(0);
-    normY.set(0);
-    if (cardRef.current) {
-      cardRef.current.style.setProperty('--spot-x', '50%');
-      cardRef.current.style.setProperty('--spot-y', '45%');
-    }
-  };
-
-  const headlineLines = [
-    t.hero.headlineLine1,
-    t.hero.headlineLine2,
-    t.hero.headlineLine3,
-  ];
-
-  const animateState = reducedMotion || introReady;
+  const heroTitle = locale === 'vi' ? 'Hi, i’m thịnh' : 'Hi, i’m thinh';
+  const tagline =
+    locale === 'vi'
+      ? `creative full-stack developer kiến tạo web 3d & chuyển động 60fps khó quên — ${PROJECTS.length} dự án live`
+      : `a creative full-stack developer driven by crafting striking 3d & 60fps web projects — ${PROJECTS.length} live apps`;
 
   return (
     <section
       id="top"
-      onPointerMove={handleHeroPointerMove}
-      className="relative isolate overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pt-16"
+      className="relative isolate flex min-h-[calc(100vh-80px)] w-full flex-col justify-between overflow-x-clip px-6 pt-2 md:px-10"
     >
-      <StudioAtmosphere glowRef={glowRef} />
+      {/* Subtle center stage glow behind portrait */}
+      <div
+        data-testid="studio-atmosphere"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div
+          className="absolute bottom-0 left-1/2 h-[520px] w-[680px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+          style={{
+            background:
+              theme === 'dark'
+                ? 'radial-gradient(circle, rgba(118, 33, 176, 0.32) 0%, rgba(255, 150, 64, 0.14) 48%, transparent 72%)'
+                : 'radial-gradient(circle, rgba(166, 68, 0, 0.18) 0%, rgba(24, 48, 89, 0.12) 52%, transparent 74%)',
+          }}
+        />
+      </div>
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
-        {/* Left: Kinetic headline, positioning & magnetic sheen CTAs */}
-        <div>
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={animateState ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="ms-gradient-ring mb-6 inline-flex items-center gap-2.5 rounded-full bg-[var(--bg-surface)]/85 px-4 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-sm backdrop-blur-md sm:text-sm"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-live)]" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-live)]" />
-            </span>
-            <span>{t.hero.availability}</span>
-          </motion.div>
-
-          <p className="mb-3 font-mono text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
-            {t.hero.greeting}
-          </p>
-
-          <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
-            {headlineLines.map((line, idx) => {
-              const isBloomLine = idx === 2;
-              return (
-                <span key={line} className="block overflow-hidden pb-1.5 pt-0.5">
-                  <motion.span
-                    className="relative block"
-                    initial={reducedMotion ? false : { y: '108%', opacity: 0 }}
-                    animate={
-                      animateState
-                        ? { y: '0%', opacity: 1 }
-                        : { y: '108%', opacity: 0 }
-                    }
-                    transition={{
-                      duration: 0.68,
-                      delay: 0.07 + idx * 0.09,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {isBloomLine ? (
-                      <span className="relative inline-block">
-                        <span
-                          aria-hidden="true"
-                          className="kinetic-bloom-glow pointer-events-none absolute inset-0 select-none"
-                        >
-                          {line}
-                        </span>
-                        <span className="kinetic-bloom-base relative">
-                          {line}
-                        </span>
-                      </span>
-                    ) : (
-                      line
-                    )}
-                  </motion.span>
-                </span>
-              );
-            })}
+      {/* Massive Edge-to-Edge Poster Display Heading */}
+      <div className="relative z-0 w-full overflow-hidden">
+        <FadeIn delay={0.15} y={40}>
+          <h1 className="hero-heading mt-4 w-full select-none whitespace-nowrap text-center font-display text-[13vw] font-black uppercase leading-[0.9] tracking-tight sm:mt-2 sm:text-[13.8vw] md:-mt-3 md:text-[14.4vw] lg:text-[14.8vw]">
+            {heroTitle}
           </h1>
+        </FadeIn>
+      </div>
 
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={animateState ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.55, delay: 0.3 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+      {/* Centered Magnetic Studio Portrait emerging from the bottom floor */}
+      <div className="relative z-10 mx-auto my-4 w-[265px] sm:absolute sm:bottom-0 sm:left-1/2 sm:my-0 sm:w-[340px] sm:-translate-x-1/2 md:w-[410px] lg:w-[465px]">
+        <FadeIn delay={0.6} y={30}>
+          <Magnet
+            padding={150}
+            strength={3}
+            activeTransition="transform 0.3s ease-out"
+            inactiveTransition="transform 0.6s ease-in-out"
           >
-            {t.hero.lead}
-          </motion.p>
+            <div className="relative">
+              <div
+                className={`relative overflow-hidden rounded-t-[220px] border-x border-t shadow-[0_-20px_70px_rgba(0,0,0,0.65)] ${
+                  theme === 'dark'
+                    ? 'border-[#D7E2EA]/20 bg-[#0C0C0C]'
+                    : 'border-[#121824]/20 bg-[#121824]'
+                }`}
+              >
+                <img
+                  src={assetUrl(PROFILE.portraitPath)}
+                  alt={`${PROFILE.fullName} — ${PROFILE.handle}`}
+                  className="aspect-[4/4.7] w-full object-cover object-top"
+                  loading="eager"
+                  decoding="async"
+                />
+                {/* Seamless floor vignette blend */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+                  style={{
+                    background:
+                      theme === 'dark'
+                        ? 'linear-gradient(to top, #0C0C0C 6%, rgba(12,12,12,0.55) 48%, transparent 100%)'
+                        : 'linear-gradient(to top, rgba(18,24,36,0.92) 0%, transparent 100%)',
+                  }}
+                />
+              </div>
 
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={animateState ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.55, delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
-          >
-            <MagneticButton>
+              {/* Interactive Raccoon Studio Seal badge */}
+              <div
+                onMouseEnter={() => setSealHovered(true)}
+                onMouseLeave={() => setSealHovered(false)}
+                className="absolute -right-2 top-6 z-30 flex flex-row-reverse items-center gap-2 sm:-right-6 sm:top-10"
+              >
+                <div className="relative rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-surface)] p-1.5 shadow-2xl transition-transform duration-200 hover:scale-105">
+                  <RaccoonMascot
+                    variant="seal"
+                    mood={sealHovered ? 'curious' : 'idle'}
+                  />
+                </div>
+                {sealHovered && (
+                  <div className="hidden max-w-[210px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-lg lg:block">
+                    {theme === 'dark'
+                      ? t.hero.sealTooltipDark
+                      : t.hero.sealTooltipLight}
+                  </div>
+                )}
+              </div>
+            </div>
+          </Magnet>
+        </FadeIn>
+      </div>
+
+      {/* Bottom Split Bar: Left editorial statement + quick actions | Right Jewel ContactButton */}
+      <div className="relative z-20 flex flex-col items-start justify-between gap-6 pb-7 sm:flex-row sm:items-end sm:pb-9 md:pb-11">
+        <FadeIn delay={0.35} y={20}>
+          <div className="max-w-[280px] sm:max-w-[260px] md:max-w-[320px]">
+            <div className="mb-2.5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--accent-live)]">
+              <span className="relative flex h-2 w-2">
+                <span className="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-live)]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-live)]" />
+              </span>
+              <span>{t.hero.availability}</span>
+            </div>
+
+            <p
+              className="font-light uppercase leading-snug tracking-wide text-[var(--text-primary)]"
+              style={{ fontSize: 'clamp(0.78rem, 1.25vw, 1.28rem)' }}
+            >
+              {tagline}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <a
                 href="#projects"
-                className="ms-sheen-btn group inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3.5 text-sm font-semibold text-[var(--accent-primary-ink)] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/85 px-4 py-2 text-xs font-medium uppercase tracking-wider text-[var(--text-primary)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               >
                 <span>{t.hero.ctaPrimary}</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
-            </MagneticButton>
 
-            <MagneticButton strength={0.85}>
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-              >
-                <span>{t.hero.ctaSecondary}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </MagneticButton>
-
-            <MagneticButton strength={0.8}>
               <a
                 href={assetUrl(PROFILE.cvPaths[locale])}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
               >
-                <FileDown className="h-4 w-4 text-[var(--accent-primary)]" />
+                <FileDown className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
                 <span>{t.hero.ctaCv}</span>
               </a>
-            </MagneticButton>
-          </motion.div>
-
-          {/* Grounded proof bar with 60fps count-up */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={animateState ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.52 }}
-            className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--border-subtle)] pt-6"
-          >
-            <div>
-              <p className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-                <CountUpNumber value={PROJECTS.length} active={animateState} />
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                {t.hero.statProjectsLabel}
-              </p>
             </div>
-            <div>
-              <p className="font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                {t.hero.statFocusValue}
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                {t.hero.statFocusLabel}
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-xl font-bold text-[var(--accent-primary)] sm:text-2xl">
-                {t.hero.statModeValue}
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                {t.hero.statModeLabel}
-              </p>
-            </div>
-          </motion.div>
-        </div>
+          </div>
+        </FadeIn>
 
-        {/* Right: Multi-layer 3D Parallax Studio Portrait + Floating Raccoon Studio Seal */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.94, y: 18 }}
-          animate={
-            animateState
-              ? { opacity: 1, scale: 1, y: 0 }
-              : { opacity: 0, scale: 0.94, y: 18 }
-          }
-          transition={{ duration: 0.72, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-[400px] lg:max-w-none"
-          style={{ perspective: 1100 }}
-        >
-          <motion.div
-            ref={cardRef}
-            onPointerMove={handleCardPointerMove}
-            onPointerLeave={handleCardPointerLeave}
-            style={
-              allowInteractive
-                ? { rotateX, rotateY, transformStyle: 'preserve-3d' }
-                : undefined
-            }
-            className={`relative overflow-hidden rounded-[2rem] border shadow-[var(--shadow-card)] will-change-transform ${
-              theme === 'dark'
-                ? 'border-[var(--border-strong)] bg-[#0E1117]'
-                : 'border-[var(--accent-navy)]/30 bg-[#121824] ring-4 ring-[var(--accent-navy)]/10'
-            }`}
-          >
-            {/* Moving specular amber rim light driven via CSS custom props */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-              style={{
-                background:
-                  'radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 45%), rgba(255,150,64,0.26) 0%, transparent 54%)',
-              }}
-            />
-
-            <img
-              src={assetUrl(PROFILE.portraitPath)}
-              alt={`${PROFILE.fullName} — ${PROFILE.handle}`}
-              className="aspect-[4/5] w-full object-cover object-top"
-              loading="eager"
-              decoding="async"
-            />
-
-            {/* Vignette blend in Dark Mode so studio portrait merges seamlessly */}
-            {theme === 'dark' && (
-              <div
-                aria-hidden="true"
-                className="portrait-vignette-dark pointer-events-none absolute inset-0 z-10"
-              />
-            )}
-
-            {/* Foreground parallax caption strip */}
-            <motion.div
-              style={allowInteractive ? { x: captionX, y: captionY } : undefined}
-              className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between rounded-2xl border border-white/15 bg-[#0B0E14]/82 px-4 py-3 text-[#F3EFE6] shadow-xl backdrop-blur-md"
-            >
-              <div>
-                <p className="font-display text-sm font-bold leading-tight">
-                  {t.hero.portraitCaption}
-                </p>
-                <p className="mt-0.5 font-mono text-[11px] text-[#A6B1C2]">
-                  {t.hero.portraitTag}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9640]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FF9640]">
-                <Sparkles className="h-3 w-3" />
-                Live
-              </span>
-            </motion.div>
-          </motion.div>
-
-          {/* Layer 2 Anchor #2: Floating Z-depth Parallax Raccoon Studio Seal */}
-          <motion.div
-            onMouseEnter={() => setSealHovered(true)}
-            onMouseLeave={() => setSealHovered(false)}
-            style={allowInteractive ? { x: sealX, y: sealY } : undefined}
-            className="absolute -right-2 -top-5 z-30 flex flex-row-reverse items-center gap-2 sm:-right-5"
-          >
-            <div className="relative rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-surface)] p-1.5 shadow-xl transition-transform duration-200 hover:scale-105">
-              <RaccoonMascot
-                variant="seal"
-                mood={sealHovered ? 'curious' : 'idle'}
-              />
-            </div>
-
-            {sealHovered && (
-              <div className="hidden max-w-[215px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-lg sm:block">
-                {theme === 'dark' ? t.hero.sealTooltipDark : t.hero.sealTooltipLight}
-              </div>
-            )}
-          </motion.div>
-        </motion.div>
+        <FadeIn delay={0.5} y={20}>
+          <ContactButton href="#contact" label={t.hero.ctaSecondary} />
+        </FadeIn>
       </div>
     </section>
   );

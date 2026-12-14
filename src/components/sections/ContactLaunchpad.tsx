@@ -106,11 +106,14 @@ export function ContactLaunchpad({
       className="relative border-t border-[var(--border-subtle)] pb-24 pt-24 sm:pb-32 sm:pt-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            {t.contact.sectionTitle}
+        <div className="max-w-3xl">
+          <h2
+            className="hero-heading font-display font-black uppercase leading-none tracking-tight"
+            style={{ fontSize: 'clamp(2.8rem, 9vw, 120px)' }}
+          >
+            {locale === 'vi' ? 'Contact' : 'Contact'}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-3 text-base font-light leading-relaxed text-[var(--text-secondary)]">
             {t.contact.sectionSubtitle}
           </p>
         </div>
@@ -304,7 +307,7 @@ export function ContactLaunchpad({
                     href={gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ms-sheen-btn inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-primary-ink)] shadow-lg transition-transform hover:-translate-y-0.5 hover:brightness-105"
+                    className="ms-contact-pill inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-medium uppercase tracking-widest text-white transition-transform hover:-translate-y-0.5"
                   >
                     <Mail className="h-4 w-4" />
                     <span>{t.contact.sendGmail}</span>

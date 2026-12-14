@@ -41,10 +41,13 @@ export function SkillsWorkbench({ onSelectProject }: SkillsWorkbenchProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              {t.skills.sectionTitle}
+            <h2
+              className="hero-heading font-display font-black uppercase leading-none tracking-tight"
+              style={{ fontSize: 'clamp(2.6rem, 8vw, 108px)' }}
+            >
+              {locale === 'vi' ? 'Skills' : 'Skills'}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-3 text-base font-light leading-relaxed text-[var(--text-secondary)]">
               {t.skills.sectionSubtitle}
             </p>
           </div>

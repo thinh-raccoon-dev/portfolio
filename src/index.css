@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
-  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-display: "Kanit", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Kanit", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -26,27 +26,27 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-base: #0B0E14;
-  --bg-surface: #121824;
-  --bg-elevated: #182235;
-  --bg-glass: rgba(18, 24, 36, 0.78);
-  --border-subtle: rgba(226, 232, 240, 0.11);
-  --border-strong: rgba(226, 232, 240, 0.22);
-  --text-primary: #F3EFE6;
-  --text-secondary: #A6B1C2;
-  --text-muted: #7C889C;
+  --bg-base: #0C0C0C;
+  --bg-surface: #141416;
+  --bg-elevated: #1C1D21;
+  --bg-glass: rgba(12, 12, 12, 0.82);
+  --border-subtle: rgba(215, 226, 234, 0.14);
+  --border-strong: rgba(215, 226, 234, 0.34);
+  --text-primary: #D7E2EA;
+  --text-secondary: #9AA7B4;
+  --text-muted: #6E7885;
   --accent-primary: #FF9640;
-  --accent-primary-ink: #0B0E14;
+  --accent-primary-ink: #0C0C0C;
   --accent-primary-soft: rgba(255, 150, 64, 0.14);
-  --accent-navy: #2B4C7E;
-  --accent-navy-soft: rgba(43, 76, 126, 0.26);
+  --accent-navy: #7621B0;
+  --accent-navy-soft: rgba(118, 33, 176, 0.24);
   --accent-live: #34D399;
   --accent-live-soft: rgba(52, 211, 153, 0.14);
-  --tail-band-dark: #161D2C;
-  --tail-band-light: #A6B1C2;
-  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
-  --spot-default-rgb: 255, 150, 64;
-  --grid-line: rgba(226, 232, 240, 0.055);
+  --tail-band-dark: #16181D;
+  --tail-band-light: #BBCCD7;
+  --shadow-card: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+  --spot-default-rgb: 215, 226, 234;
+  --grid-line: rgba(215, 226, 234, 0.045);
   color-scheme: dark;
 }
 
@@ -84,7 +84,7 @@
     overflow-x: clip;
   }
 
-  body {
+  body, #root {
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-base);
@@ -129,10 +129,51 @@
 .portrait-vignette-dark {
   background: radial-gradient(
     ellipse at 50% 42%,
-    transparent 52%,
-    rgba(11, 14, 20, 0.62) 82%,
-    rgba(11, 14, 20, 0.94) 100%
+    transparent 48%,
+    rgba(12, 12, 12, 0.68) 80%,
+    rgba(12, 12, 12, 0.98) 100%
   );
+}
+
+/* Signature MotionSites metallic vertical gradient display heading */
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+[data-theme="light"] .hero-heading {
+  background: linear-gradient(180deg, #4B5568 0%, #0C0C0C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-heading-dark-fixed {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Signature MotionSites jewel pill ContactButton */
+.ms-contact-pill {
+  background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+  box-shadow:
+    0px 6px 22px rgba(181, 1, 167, 0.34),
+    inset 4px 4px 12px #7721B1;
+  outline: 2px solid #FFFFFF;
+  outline-offset: -3px;
+}
+
+.ms-contact-pill:hover {
+  box-shadow:
+    0px 10px 30px rgba(182, 0, 168, 0.52),
+    inset 4px 4px 14px #9333EA;
 }
 
 @keyframes livePulse {

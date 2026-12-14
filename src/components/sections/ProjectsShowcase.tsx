@@ -1,25 +1,27 @@
 import {
-  useEffect,
   useMemo,
   useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
-  type PointerEvent as ReactPointerEvent,
 } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'motion/react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import { ArrowUpRight, ExternalLink, Eye, Github } from 'lucide-react';
 import type { ProjectFilterTab, ProjectItem } from '../../types/portfolio';
 import { PROJECTS } from '../../data/projects';
 import { filterIndexProjects } from '../../lib/projects';
 import { assetUrl } from '../../lib/assets';
-import { hexToRgbCsv } from '../../lib/color';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCoarsePointer, useReducedMotionPref } from '../../hooks/useReducedMotionPref';
-import { SpotlightCard } from '../ui/SpotlightCard';
-
-gsap.registerPlugin(ScrollTrigger);
+import { LiveProjectButton } from '../ui/LiveProjectButton';
+import { FadeIn } from '../ui/FadeIn';
 
 const FILTER_TABS: ProjectFilterTab[] = [
   'more',
@@ -29,107 +31,171 @@ const FILTER_TABS: ProjectFilterTab[] = [
   'media-edtech',
 ];
 
-interface FlagshipStageButtonProps {
+interface StickyBentoCardProps {
   project: ProjectItem;
   idx: number;
+  totalCards: number;
+  progress: MotionValue<number>;
+  locale: 'vi' | 'en';
+  openLiveLabel: string;
+  viewCodeLabel: string;
   inspectLabel: string;
-  enableContextualPill: boolean;
+  reducedMotion: boolean;
   onSelect: () => void;
 }
 
-function FlagshipStageButton({
+function StickyBentoCard({
   project,
   idx,
+  totalCards,
+  progress,
+  locale,
+  openLiveLabel,
+  viewCodeLabel,
   inspectLabel,
-  enableContextualPill,
+  reducedMotion,
   onSelect,
-}: FlagshipStageButtonProps) {
-  const [hovered, setHovered] = useState(false);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const pillX = useSpring(rawX, { stiffness: 320, damping: 26, mass: 0.45 });
-  const pillY = useSpring(rawY, { stiffness: 320, damping: 26, mass: 0.45 });
-
-  const handleStageMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!enableContextualPill || !stageRef.current) return;
-    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const x = Math.min(Math.max(e.clientX - rect.left + 14, 12), Math.max(rect.width - 148, 12));
-    const y = Math.min(Math.max(e.clientY - rect.top - 18, 12), Math.max(rect.height - 42, 12));
-    rawX.set(x);
-    rawY.set(y);
-  };
+}: StickyBentoCardProps) {
+  const targetScale = 1 - (totalCards - 1 - idx) * 0.032;
+  const rangeStart = Math.min(idx * 0.22, 0.85);
+  const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className="group/img relative block w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-left"
-      aria-label={`${inspectLabel}: ${project.title}`}
+    <div
+      style={{ top: `calc(5.25rem + ${idx * 26}px)` }}
+      className="sticky"
     >
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 px-3.5 py-2">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-        </div>
-        <span className="max-w-[220px] truncate font-mono text-[11px] text-[var(--text-secondary)]">
-          {project.liveUrl.replace(/^https?:\/\//, '')}
-        </span>
-        <span className="font-mono text-[11px] font-semibold text-[var(--accent-live)]">
-          ● Live
-        </span>
-      </div>
-
-      <div
-        ref={stageRef}
-        onPointerEnter={() => enableContextualPill && setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
-        onPointerMove={handleStageMove}
-        className="relative aspect-[16/10] w-full overflow-hidden"
+      <motion.article
+        data-testid={`flagship-card-${project.id}`}
+        style={reducedMotion ? undefined : { scale, transformOrigin: 'top center' }}
+        className="overflow-hidden rounded-[36px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-5 text-[#D7E2EA] shadow-[0_-24px_72px_rgba(0,0,0,0.88)] will-change-transform sm:rounded-[48px] sm:p-7 md:rounded-[60px] md:p-9"
       >
-        {/* Dedicated wrapper scrubbed by GSAP yPercent so CSS hover zoom never conflicts */}
-        <div
-          data-flagship-parallax
-          className="h-full w-full scale-[1.07] will-change-transform"
-        >
-          <img
-            src={assetUrl(project.screenshotPath)}
-            alt={project.title}
-            loading={idx === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.04]"
-          />
+        {/* Top Row: Giant Number + Category/Title + LiveProjectButton */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
+            <span
+              className="font-display font-black leading-[0.84] tracking-tight text-[#D7E2EA]"
+              style={{ fontSize: 'clamp(3rem, 7.5vw, 112px)' }}
+            >
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: project.accentHex }}
+                />
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#D7E2EA]/65">
+                  {project.deployHost} · {project.year}
+                </span>
+              </div>
+              <h4 className="mt-1 font-display text-2xl font-bold uppercase leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">
+                {project.title}
+              </h4>
+              <p className="mt-0.5 text-sm font-light text-[#D7E2EA]/75 sm:text-base">
+                {project.subtitle[locale]}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <LiveProjectButton href={project.liveUrl} label={openLiveLabel} />
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/35 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA]/10 sm:py-3.5 sm:text-sm"
+              >
+                <Github className="h-4 w-4" />
+                <span>{viewCodeLabel}</span>
+              </a>
+            )}
+          </div>
         </div>
 
-        {/* Spring-following contextual cursor pill on desktop fine pointers (native cursor kept!) */}
-        {enableContextualPill ? (
-          <AnimatePresence>
-            {hovered && (
-              <motion.span
+        {/* Bottom Row: Asymmetric 2-Column Bento Visual Grid (40% 2 stacked cells + 60% 1 tall image) */}
+        <div className="mt-6 grid gap-4 lg:grid-cols-[0.4fr_0.6fr] lg:gap-5">
+          {/* Left Column (40%): 2 Stacked Heavy-Radius Bento Tiles */}
+          <div className="flex flex-col gap-4 lg:gap-5">
+            {/* Left Top Tile: Zoomed Detail Crop + Tech Stack Overlay */}
+            <div
+              style={{ height: 'clamp(130px, 15vw, 210px)' }}
+              className="relative overflow-hidden rounded-[28px] border border-[#D7E2EA]/20 bg-[#15161A] sm:rounded-[38px] md:rounded-[46px]"
+            >
+              <img
+                src={assetUrl(project.screenshotPath)}
+                alt=""
                 aria-hidden="true"
-                initial={{ opacity: 0, scale: 0.88 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.16 }}
-                style={{ x: pillX, y: pillY }}
-                className="pointer-events-none absolute left-0 top-0 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0B0E14]/88 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] shadow-xl backdrop-blur-md"
-              >
-                <Eye className="h-3.5 w-3.5 text-[#FF9640]" />
-                <span>{inspectLabel}</span>
-                <ArrowUpRight className="h-3 w-3 opacity-80" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        ) : (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B0E14]/80 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/img:opacity-100">
-            <Eye className="h-3.5 w-3.5" />
-            {inspectLabel}
-          </span>
-        )}
-      </div>
-    </button>
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full scale-[1.35] object-cover object-left-top opacity-45 blur-[1px]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0C0C0C]/80 via-[#0C0C0C]/55 to-transparent p-5 sm:p-6 flex flex-col justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D7E2EA]/70">
+                  Architecture &amp; Stack
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/75 px-3 py-1 font-mono text-[11px] font-medium text-[#D7E2EA] backdrop-blur-md"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Left Bottom Tile: Editorial Summary & Inspect Modal Trigger */}
+            <div
+              style={{ minHeight: 'clamp(155px, 20vw, 290px)' }}
+              className="flex flex-1 flex-col justify-between rounded-[28px] border border-[#D7E2EA]/20 bg-[#141519] p-5 sm:rounded-[38px] sm:p-6 md:rounded-[46px] md:p-7"
+            >
+              <p className="text-sm font-light leading-relaxed text-[#D7E2EA]/85 sm:text-[15px]">
+                {project.summary[locale]}
+              </p>
+
+              <div className="mt-4 flex items-center justify-between border-t border-[#D7E2EA]/12 pt-3.5">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-[#34D399]">
+                  ● {project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                </span>
+                <button
+                  type="button"
+                  onClick={onSelect}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#FF9640] transition-transform hover:translate-x-0.5"
+                >
+                  <span>{inspectLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (60%): Tall Hero Live Screenshot with Heavy Rounded Corners */}
+          <button
+            type="button"
+            onClick={onSelect}
+            aria-label={`${inspectLabel}: ${project.title}`}
+            className="group/img relative block min-h-[250px] w-full overflow-hidden rounded-[28px] border border-[#D7E2EA]/25 bg-[#15161A] text-left sm:min-h-[340px] sm:rounded-[42px] md:rounded-[52px] lg:h-full"
+          >
+            <img
+              src={assetUrl(project.screenshotPath)}
+              alt={project.title}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-[1.04]"
+            />
+            <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0C0C0C]/85 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-transform duration-200 group-hover/img:scale-105">
+              <Eye className="h-3.5 w-3.5 text-[#FF9640]" />
+              <span>{inspectLabel}</span>
+            </span>
+          </button>
+        </div>
+      </motion.article>
+    </div>
   );
 }
 
@@ -154,12 +220,16 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
   const indexContainerRef = useRef<HTMLDivElement | null>(null);
   const lastMouseXRef = useRef<number | null>(null);
 
+  const { scrollYProgress } = useScroll({
+    target: deckRef,
+    offset: ['start start', 'end end'],
+  });
+
   const filteredIndex = useMemo(
     () => filterIndexProjects(PROJECTS, activeTab),
     [activeTab]
   );
 
-  // Physics spring for desktop hover-following preview card in Tier 2 + velocity tilt
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const rawRotate = useMotionValue(0);
@@ -168,59 +238,6 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
   const previewRotate = useSpring(rawRotate, { stiffness: 180, damping: 20, mass: 0.5 });
 
   const enableDesktopMotion = !reducedMotion && !coarsePointer;
-
-  // GSAP ScrollTrigger 3D perspective depth layering + internal screenshot parallax for Tier 1 Flagships
-  useEffect(() => {
-    if (reducedMotion || !deckRef.current) return;
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 1024px)', () => {
-      const cards = gsap.utils.toArray<HTMLElement>(
-        '[data-flagship-layer]',
-        deckRef.current
-      );
-      cards.forEach((card, index) => {
-        const nextCard = cards[index + 1];
-        if (nextCard) {
-          gsap.to(card, {
-            transformPerspective: 1400,
-            transformOrigin: 'top center',
-            rotateX: -3.5,
-            scale: 0.92,
-            y: -14,
-            opacity: 0.64,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 80%',
-              end: 'top 22%',
-              scrub: 0.45,
-            },
-          });
-        }
-
-        const parallaxMedia = card.querySelector<HTMLElement>('[data-flagship-parallax]');
-        if (parallaxMedia) {
-          gsap.fromTo(
-            parallaxMedia,
-            { yPercent: -3.2 },
-            {
-              yPercent: 3.2,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.35,
-              },
-            }
-          );
-        }
-      });
-    });
-
-    return () => mm.revert();
-  }, [reducedMotion]);
 
   const handleIndexMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!enableDesktopMotion || !indexContainerRef.current) return;
@@ -247,172 +264,66 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
   return (
     <section
       id="projects"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-28"
+      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 pb-24 pt-20 text-[#D7E2EA] sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.6rem]">
-            {t.projects.sectionTitle}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-            {t.projects.sectionSubtitle}
-          </p>
+      <div className="mx-auto max-w-6xl">
+        {/* Monumental Gradient Heading */}
+        <FadeIn delay={0} y={40}>
+          <div className="mb-14 text-center sm:mb-20">
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.24em] text-[#FF9640]">
+              01 — 04 Flagship · {PROJECTS.length} Live Deployments
+            </p>
+            <h2
+              className="hero-heading-dark-fixed text-center font-display font-black uppercase leading-none tracking-tight"
+              style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+            >
+              Project
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm font-light leading-relaxed text-[#D7E2EA]/70 sm:text-base">
+              {t.projects.sectionSubtitle}
+            </p>
+          </div>
+        </FadeIn>
+
+        {/* TIER 1: 4 Sticky-Stacking Bento Flagship Cards */}
+        <div
+          ref={deckRef}
+          data-testid="flagship-deck"
+          className="space-y-10 sm:space-y-14"
+        >
+          {flagshipProjects.map((project, idx) => (
+            <StickyBentoCard
+              key={project.id}
+              project={project}
+              idx={idx}
+              totalCards={flagshipProjects.length}
+              progress={scrollYProgress}
+              locale={locale}
+              openLiveLabel={t.projects.openLive}
+              viewCodeLabel={t.projects.viewCode}
+              inspectLabel={t.projects.inspectDetail}
+              reducedMotion={reducedMotion}
+              onSelect={() => onSelectProject(project)}
+            />
+          ))}
         </div>
 
-        {/* TIER 1: Unfiltered 4-Card Flagship 3D Perspective Depth Deck */}
-        <div className="mt-14">
-          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3 className="font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                {t.projects.flagshipHeading}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                {t.projects.flagshipHint}
-              </p>
-            </div>
-            <span className="font-mono text-xs text-[var(--accent-primary)]">
-              01 — 04 Flagship
-            </span>
-          </div>
-
-          <div
-            ref={deckRef}
-            data-testid="flagship-deck"
-            className="space-y-8 lg:space-y-12"
-          >
-            {flagshipProjects.map((project, idx) => {
-              const accentRgb = hexToRgbCsv(project.accentHex);
-              return (
-                <SpotlightCard
-                  key={project.id}
-                  as="article"
-                  accentRgb={accentRgb}
-                  data-testid={`flagship-card-${project.id}`}
-                  data-flagship-layer
-                  style={{
-                    top: `calc(5.25rem + ${idx * 16}px)`,
-                  }}
-                  className="group rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-strong)] will-change-transform lg:sticky"
-                >
-                  {/* Dynamic per-project ambient top aura + accent rail */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
-                  >
-                    <div
-                      className="h-1 w-full"
-                      style={{ backgroundColor: project.accentHex }}
-                    />
-                    <div
-                      className="absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
-                      style={{
-                        background: `radial-gradient(circle, rgba(${accentRgb}, 0.55) 0%, transparent 70%)`,
-                      }}
-                    />
-                  </div>
-
-                  <div className="relative z-10 grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-9 lg:p-8">
-                    {/* Live screenshot browser stage with scroll parallax & contextual cursor pill */}
-                    <FlagshipStageButton
-                      project={project}
-                      idx={idx}
-                      inspectLabel={t.projects.inspectDetail}
-                      enableContextualPill={enableDesktopMotion}
-                      onSelect={() => onSelectProject(project)}
-                    />
-
-                    {/* Project narrative & controls */}
-                    <div className="flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                            {String(idx + 1).padStart(2, '0')} / 04
-                          </span>
-                          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                            {project.deployHost} · {project.year}
-                          </span>
-                        </div>
-
-                        <h4 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-                          {project.title}
-                        </h4>
-                        <p className="mt-1 text-sm font-medium text-[var(--accent-primary)]">
-                          {project.subtitle[locale]}
-                        </p>
-
-                        <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                          {project.summary[locale]}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap gap-1.5">
-                          {project.techStack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-primary)]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-2">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ms-sheen-btn inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-primary-ink)] transition-transform hover:-translate-y-0.5 sm:text-sm"
-                        >
-                          <span>{t.projects.openLive}</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] sm:text-sm"
-                          >
-                            <Github className="h-3.5 w-3.5" />
-                            <span>{t.projects.viewCode}</span>
-                          </a>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(project)}
-                          className="inline-flex items-center gap-1 rounded-full px-3.5 py-2.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] sm:text-sm"
-                        >
-                          <span>{t.projects.inspectDetail}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* TIER 2: Interactive Deployed Index with Filter Bar & Velocity-Tilted Floating Preview */}
-        <div className="mt-24">
+        {/* TIER 2: Full 10-Project Interactive Archive */}
+        <div className="mt-28 border-t border-[#D7E2EA]/15 pt-20">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+              <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
                 {t.projects.indexHeading}
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1.5 text-sm font-light text-[#D7E2EA]/70">
                 {t.projects.indexHint}
               </p>
             </div>
 
-            {/* Spring-morphing filter pill tabs */}
             <div
               role="tablist"
               aria-label={t.projects.indexHeading}
-              className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm"
+              className="flex flex-wrap gap-1.5 rounded-full border border-[#D7E2EA]/20 bg-[#141519] p-1.5"
             >
               {FILTER_TABS.map((tab) => {
                 const isSelected = activeTab === tab;
@@ -427,10 +338,10 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                       setActiveTab(tab);
                       setHoveredProject(null);
                     }}
-                    className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    className={`relative rounded-full px-4 py-2 text-xs font-medium uppercase tracking-wider transition-colors sm:text-sm ${
                       isSelected
-                        ? 'text-[var(--accent-primary-ink)]'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        ? 'text-[#0C0C0C]'
+                        : 'text-[#D7E2EA]/75 hover:text-white'
                     }`}
                   >
                     {isSelected && (
@@ -441,12 +352,12 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                             ? { duration: 0.01 }
                             : { type: 'spring', stiffness: 360, damping: 28 }
                         }
-                        className="absolute inset-0 z-0 rounded-xl bg-[var(--accent-primary)]"
+                        className="absolute inset-0 z-0 rounded-full bg-[#D7E2EA]"
                       />
                     )}
                     <span className="relative z-10">
                       {t.projects.tabs[tab]}{' '}
-                      <span className="font-mono text-[11px] opacity-80">
+                      <span className="font-mono text-[11px] opacity-75">
                         ({count})
                       </span>
                     </span>
@@ -461,9 +372,8 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
             data-testid="deployed-index"
             onMouseMove={handleIndexMouseMove}
             onMouseLeave={handleIndexMouseLeave}
-            className="relative mt-8 overflow-visible rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+            className="relative mt-8 overflow-visible rounded-[36px] border border-[#D7E2EA]/20 bg-[#141519]"
           >
-            {/* Velocity-tilted floating spring hover preview card (Desktop fine pointer only) */}
             {enableDesktopMotion && (
               <AnimatePresence>
                 {hoveredProject && (
@@ -474,13 +384,13 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                     exit={{ opacity: 0, scale: 0.92 }}
                     transition={{ duration: 0.18 }}
                     style={{ x: previewX, y: previewY, rotate: previewRotate }}
-                    className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[312px] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-base)] shadow-2xl will-change-transform lg:block"
+                    className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[320px] overflow-hidden rounded-3xl border border-[#D7E2EA]/35 bg-[#0C0C0C] shadow-2xl will-change-transform lg:block"
                   >
                     <div
                       className="h-1 w-full"
                       style={{ backgroundColor: hoveredProject.accentHex }}
                     />
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-elevated)]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#18191E]">
                       <AnimatePresence mode="popLayout">
                         <motion.img
                           key={hoveredProject.id}
@@ -494,11 +404,11 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                         />
                       </AnimatePresence>
                     </div>
-                    <div className="flex items-center justify-between px-3.5 py-2.5 text-xs">
-                      <span className="font-display font-semibold text-[var(--text-primary)]">
+                    <div className="flex items-center justify-between px-4 py-3 text-xs">
+                      <span className="font-display font-semibold uppercase text-white">
                         {hoveredProject.title}
                       </span>
-                      <span className="font-mono text-[11px] text-[var(--accent-primary)]">
+                      <span className="font-mono text-[11px] text-[#FF9640]">
                         {hoveredProject.deployHost}
                       </span>
                     </div>
@@ -507,12 +417,12 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
               </AnimatePresence>
             )}
 
-            <div className="divide-y divide-[var(--border-subtle)]">
+            <div className="divide-y divide-[#D7E2EA]/12">
               {filteredIndex.map((project, idx) => (
                 <div
                   key={project.id}
                   onMouseEnter={() => enableDesktopMotion && setHoveredProject(project)}
-                  className="group flex flex-col gap-4 p-5 transition-colors duration-200 hover:bg-[var(--bg-elevated)]/70 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6"
+                  className="group flex flex-col gap-4 p-5 transition-colors duration-200 hover:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6"
                 >
                   <button
                     type="button"
@@ -520,8 +430,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                     onClick={() => onSelectProject(project)}
                     className="flex flex-1 items-start gap-4 text-left sm:items-center"
                   >
-                    {/* Mobile & tablet compact live thumbnail */}
-                    <span className="block h-14 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
+                    <span className="block h-14 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#1B1C22] lg:hidden">
                       <img
                         src={assetUrl(project.screenshotPath)}
                         alt={project.title}
@@ -530,13 +439,13 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                       />
                     </span>
 
-                    <span className="hidden font-mono text-xs font-semibold text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--accent-primary)] lg:inline">
+                    <span className="hidden font-display text-2xl font-black text-[#D7E2EA]/35 transition-colors duration-200 group-hover:text-[#D7E2EA] lg:inline">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
 
                     <span className="transition-transform duration-200 group-hover:translate-x-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-xl">
+                      <span className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-display text-lg font-bold uppercase tracking-tight text-white transition-colors group-hover:text-[#FF9640] sm:text-xl">
                           {project.title}
                         </span>
                         <span
@@ -544,7 +453,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                           style={{ backgroundColor: project.accentHex }}
                         />
                       </span>
-                      <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
+                      <span className="mt-0.5 block text-sm font-light text-[#D7E2EA]/65">
                         {project.subtitle[locale]}
                       </span>
                     </span>
@@ -555,7 +464,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                       {project.techStack.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md bg-[var(--bg-base)]/75 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
+                          className="rounded-full border border-[#D7E2EA]/15 bg-[#0C0C0C] px-3 py-1 font-mono text-[11px] text-[#D7E2EA]/75"
                         >
                           {tech}
                         </span>
@@ -568,7 +477,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t.projects.openLive}: ${project.title}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D7E2EA]/35 bg-[#0C0C0C] text-[#D7E2EA] transition-all hover:-translate-y-0.5 hover:border-[#D7E2EA] hover:bg-[#D7E2EA] hover:text-[#0C0C0C]"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </a>
@@ -578,7 +487,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${t.projects.viewCode}: ${project.title}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C] text-[#D7E2EA]/75 transition-all hover:-translate-y-0.5 hover:border-[#D7E2EA] hover:text-white"
                         >
                           <Github className="h-4 w-4" />
                         </a>

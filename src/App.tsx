@@ -17,7 +17,7 @@ import { ProjectModal } from './components/ui/ProjectModal';
 import { SignatureCurtain } from './components/ui/SignatureCurtain';
 import { Toast } from './components/ui/Toast';
 
-const SECTION_IDS = ['top', 'about', 'projects', 'skills', 'services', 'contact'] as const;
+const SECTION_IDS = ['top', 'about', 'services', 'projects', 'skills', 'contact'] as const;
 
 function PortfolioShell() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -85,13 +85,13 @@ function PortfolioShell() {
       <SignatureCurtain onRevealStart={handleRevealStart} />
       <RaccoonTailProgress />
       <Navbar activeSection={activeSection} />
-      <main>
+      <main style={{ overflowX: 'clip' }}>
         <Hero introReady={introReady} />
-        <KineticMarquee />
+        <KineticMarquee onSelectProject={setActiveProject} />
         <AboutJourney />
+        <ServicesWorkflow onBookService={handleBookService} />
         <ProjectsShowcase onSelectProject={setActiveProject} />
         <SkillsWorkbench onSelectProject={setActiveProject} />
-        <ServicesWorkflow onBookService={handleBookService} />
         <ContactLaunchpad
           selectedIntent={contactIntent}
           onIntentChange={setContactIntent}

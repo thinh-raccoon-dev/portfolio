@@ -4,6 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '../context/ThemeContext';
 import { SpotlightCard } from './ui/SpotlightCard';
 import { MagneticButton } from './ui/MagneticButton';
+import { Magnet } from './ui/Magnet';
+import { AnimatedText } from './ui/AnimatedText';
+import { ContactButton } from './ui/ContactButton';
+import { LiveProjectButton } from './ui/LiveProjectButton';
 import { CountUpNumber } from './ui/CountUpNumber';
 import { SignatureCurtain, CURTAIN_SESSION_KEY } from './ui/SignatureCurtain';
 
@@ -211,5 +215,58 @@ describe('60fps tactile motion primitives & SignatureCurtain', () => {
 
     await user.click(screen.getByRole('button', { name: 'Touch CTA' }));
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('Magnet tracks mouse within padding radius and resets outside radius', () => {
+    mockMedia({ reducedMotion: false, coarsePointer: false });
+    render(
+      <Magnet padding={150} strength={3} className="magnet-outer">
+        <div data-testid="magnet-child">Portrait</div>
+      </Magnet>
+    );
+
+    const child = screen.getByTestId('magnet-child');
+    const inner = child.parentElement!;
+    const outer = inner.parentElement!;
+
+    vi.spyOn(outer, 'getBoundingClientRect').mockReturnValue({
+      left: 200,
+      top: 100,
+      width: 200,
+      height: 300,
+      right: 400,
+      bottom: 400,
+      x: 200,
+      y: 100,
+      toJSON: () => ({}),
+    });
+
+    // Center is (300, 250). Mouse at (360, 310) -> dx = 20, dy = 20
+    fireEvent(window, new MouseEvent('mousemove', { clientX: 360, clientY: 310 }));
+    expect(inner.style.transform).toContain('translate3d(20.00px, 20.00px, 0px)');
+
+    // Outside 150px padding -> resets to 0
+    fireEvent(window, new MouseEvent('mousemove', { clientX: 800, clientY: 800 }));
+    expect(inner.style.transform).toBe('translate3d(0px, 0px, 0px)');
+  });
+
+  it('AnimatedText exposes accessible paragraph label and renders ContactButton / LiveProjectButton', () => {
+    mockReducedMotion(false);
+    render(
+      <div>
+        <AnimatedText text="Crafting striking 3D and 60fps web experiences." />
+        <ContactButton href="#contact" label="Contact Me" />
+        <LiveProjectButton href="https://nailplus.vercel.app/" label="Live Project" />
+      </div>
+    );
+
+    expect(
+      screen.getByLabelText('Crafting striking 3D and 60fps web experiences.')
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contact Me' })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('link', { name: 'Live Project' })).toHaveAttribute(
+      'href',
+      'https://nailplus.vercel.app/'
+    );
   });
 });

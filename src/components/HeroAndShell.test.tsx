@@ -86,7 +86,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     renderShell();
     expect(screen.getByTestId('studio-atmosphere')).toBeInTheDocument();
     expect(screen.getByTestId('kinetic-marquee')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/web thật sáng tạo\./i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/thịnh/i);
     expect(rafSpy).not.toHaveBeenCalled();
   });
 });
