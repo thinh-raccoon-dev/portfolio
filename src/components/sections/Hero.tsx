@@ -48,16 +48,16 @@ export function Hero(_props: HeroProps) {
       </div>
 
       {/* Massive Edge-to-Edge Poster Display Heading */}
-      <div className="relative z-0 w-full overflow-hidden">
+      <div className="relative z-0 w-full overflow-hidden pb-3">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading mt-4 w-full select-none whitespace-nowrap text-center font-display text-[13vw] font-black uppercase leading-[0.9] tracking-tight sm:mt-2 sm:text-[13.8vw] md:-mt-3 md:text-[14.4vw] lg:text-[14.8vw]">
+          <h1 className="hero-heading mt-3 w-full select-none whitespace-nowrap pb-3 text-center font-display text-[13vw] font-black uppercase leading-[0.96] tracking-tight sm:mt-1 sm:text-[13.8vw] md:-mt-2 md:text-[14.4vw] lg:text-[14.8vw]">
             {heroTitle}
           </h1>
         </FadeIn>
       </div>
 
       {/* Centered Magnetic Studio Portrait emerging from the bottom floor */}
-      <div className="relative z-10 mx-auto my-4 w-[265px] sm:absolute sm:bottom-0 sm:left-1/2 sm:my-0 sm:w-[340px] sm:-translate-x-1/2 md:w-[410px] lg:w-[465px]">
+      <div className="relative z-10 mx-auto my-4 w-[270px] sm:absolute sm:bottom-0 sm:left-1/2 sm:my-0 sm:w-[355px] sm:-translate-x-1/2 md:w-[430px] lg:w-[495px]">
         <FadeIn delay={0.6} y={30}>
           <Magnet
             padding={150}
