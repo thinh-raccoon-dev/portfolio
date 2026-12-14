@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '../context/ThemeContext';
 import { SpotlightCard } from './ui/SpotlightCard';
@@ -7,9 +7,17 @@ import { MagneticButton } from './ui/MagneticButton';
 import { CountUpNumber } from './ui/CountUpNumber';
 import { SignatureCurtain, CURTAIN_SESSION_KEY } from './ui/SignatureCurtain';
 
-function mockReducedMotion(enabled: boolean) {
+function mockMedia({
+  reducedMotion = false,
+  coarsePointer = false,
+}: {
+  reducedMotion?: boolean;
+  coarsePointer?: boolean;
+} = {}) {
   vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
-    matches: query.includes('prefers-reduced-motion') ? enabled : false,
+    matches:
+      (query.includes('prefers-reduced-motion') && reducedMotion) ||
+      (query.includes('pointer: coarse') && coarsePointer),
     media: query,
     onchange: null,
     addListener: () => {},
@@ -18,6 +26,10 @@ function mockReducedMotion(enabled: boolean) {
     removeEventListener: () => {},
     dispatchEvent: () => false,
   }));
+}
+
+function mockReducedMotion(enabled: boolean) {
+  mockMedia({ reducedMotion: enabled });
 }
 
 describe('60fps tactile motion primitives & SignatureCurtain', () => {
@@ -151,6 +163,53 @@ describe('60fps tactile motion primitives & SignatureCurtain', () => {
 
     const btn = screen.getByRole('button', { name: 'Launch' });
     await user.click(btn);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('SignatureCurtain calls preventDefault on Spacebar skip so underlying page does not scroll', () => {
+    mockReducedMotion(false);
+    const onRevealStart = vi.fn();
+
+    render(
+      <ThemeProvider>
+        <SignatureCurtain onRevealStart={onRevealStart} />
+      </ThemeProvider>
+    );
+
+    const spaceEvent = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
+    act(() => {
+      window.dispatchEvent(spaceEvent);
+    });
+    expect(spaceEvent.defaultPrevented).toBe(true);
+    expect(onRevealStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('SpotlightCard and MagneticButton gracefully no-op pointer physics on coarse touch pointers', async () => {
+    mockMedia({ reducedMotion: false, coarsePointer: true });
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+
+    render(
+      <SpotlightCard data-testid="coarse-spot" className="rounded-2xl">
+        <MagneticButton>
+          <button type="button" onClick={onClick}>
+            Touch CTA
+          </button>
+        </MagneticButton>
+      </SpotlightCard>
+    );
+
+    const card = screen.getByTestId('coarse-spot');
+    expect(card.querySelector('.spotlight-surface')).toBeNull();
+    expect(card.querySelector('.spotlight-border')).toBeNull();
+
+    fireEvent(
+      card,
+      new MouseEvent('pointermove', { bubbles: true, clientX: 80, clientY: 40 })
+    );
+    expect(card.style.getPropertyValue('--spot-x')).toBe('');
+
+    await user.click(screen.getByRole('button', { name: 'Touch CTA' }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

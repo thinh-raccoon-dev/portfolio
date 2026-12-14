@@ -41,6 +41,10 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
 
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
     expect(within(flagshipDeck).getByText(/Solène — Pearl Rituals/i)).toBeInTheDocument();
+    const firstStageBtn = within(flagshipDeck).getByRole('button', {
+      name: /Xem chi tiết: ALBA 34 — TheBuild/i,
+    });
+    expect(firstStageBtn.className).not.toContain('focus-visible:outline-none');
     expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
     expect(within(deployedIndex).getByText(/KŌBŌ Flagship Store/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText(/GymDay/i)).toBeInTheDocument();

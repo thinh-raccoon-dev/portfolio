@@ -63,6 +63,7 @@ export function SignatureCurtain({ onRevealStart }: SignatureCurtainProps) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
         dismissImmediately();
       }
     };

@@ -65,7 +65,7 @@ function FlagshipStageButton({
     <button
       type="button"
       onClick={onSelect}
-      className="group/img relative block w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-left focus-visible:outline-none"
+      className="group/img relative block w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-left"
       aria-label={`${inspectLabel}: ${project.title}`}
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 px-3.5 py-2">
