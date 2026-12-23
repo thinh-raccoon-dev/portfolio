@@ -149,7 +149,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       headlineLine2: 'của bạn thành một',
       headlineLine3: 'web thật sáng tạo.',
       lead: 'Mình xây dựng ứng dụng web full-stack chỉn chu và các landing page tương tác mượt 60fps — đủ chiều sâu kỹ thuật cho đội ngũ phát triển, đủ sức hút thẩm mỹ để chốt ấn tượng với khách hàng.',
-      ctaPrimary: 'Khám phá 10 dự án live',
+      ctaPrimary: 'Khám phá 11 dự án live',
       ctaSecondary: 'Trao đổi hợp tác',
       ctaCv: 'Tải CV (PDF)',
       statProjectsLabel: 'Dự án đang chạy live',
@@ -176,7 +176,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     projects: {
       sectionTitle: 'Dự án đã deploy thực tế',
       sectionSubtitle:
-        'Toàn bộ 10 sản phẩm dưới đây đều đang hoạt động trực tuyến — chụp trực tiếp từ bản live và mở kiểm chứng chỉ với một cú bấm.',
+        'Toàn bộ 11 sản phẩm dưới đây đều đang hoạt động trực tuyến — chụp trực tiếp từ bản live và mở kiểm chứng chỉ với một cú bấm.',
       flagshipHeading: '4 dự án tiêu biểu',
       flagshipHint: 'Cuộn qua từng lớp để xem cận cảnh 4 sản phẩm đại diện rõ nhất cho tay nghề Full-stack & Creative UI.',
       indexHeading: 'Danh mục dự án đã triển khai',
@@ -201,7 +201,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       sectionTitle: 'Kỹ năng & Công nghệ thực chiến',
       sectionSubtitle:
         'Mọi công nghệ liệt kê ở đây đều gắn với dự án đã deploy thật. Bấm vào bất kỳ thẻ kỹ năng nào để xem ngay những sản phẩm sử dụng công nghệ đó.',
-      interactiveHint: 'Bấm chọn 1 công nghệ để đối chiếu với 10 dự án live',
+      interactiveHint: 'Bấm chọn 1 công nghệ để đối chiếu với 11 dự án live',
       proofPrefix: 'Dự án thực tế dùng',
       clearSelection: 'Bỏ chọn',
       emptySelectionHint: 'Chọn một thẻ kỹ năng phía trên (ví dụ React 19, Canvas 60fps, MongoDB) để kiểm chứng ngay trên các dự án đã deploy.',
@@ -282,7 +282,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       headlineLine2: 'of yours into a truly',
       headlineLine3: 'creative web product.',
       lead: 'I build dependable full-stack web applications and fluid 60fps interactive landing pages — engineered with clean code for hiring teams and unmistakable craft for freelance clients.',
-      ctaPrimary: 'Explore 10 live projects',
+      ctaPrimary: 'Explore 11 live projects',
       ctaSecondary: "Let's collaborate",
       ctaCv: 'Download CV (PDF)',
       statProjectsLabel: 'Live deployed projects',
@@ -309,7 +309,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     projects: {
       sectionTitle: 'Live Deployed Projects',
       sectionSubtitle:
-        'All 10 projects below are actively deployed online — captured directly from production and ready to test with one click.',
+        'All 11 projects below are actively deployed online — captured directly from production and ready to test with one click.',
       flagshipHeading: '4 Flagship Highlights',
       flagshipHint: 'Scroll through the layered deck to inspect the four works that best represent my Full-stack & Creative UI range.',
       indexHeading: 'Full Deployed Index',
@@ -334,7 +334,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       sectionTitle: 'Production Tech Stack',
       sectionSubtitle:
         'Every technology listed here is backed by live shipped work. Click any skill pill to immediately highlight the deployed projects powered by it.',
-      interactiveHint: 'Select any technology to cross-check against my 10 live deployments',
+      interactiveHint: 'Select any technology to cross-check against my 11 live deployments',
       proofPrefix: 'Live projects powered by',
       clearSelection: 'Clear',
       emptySelectionHint: 'Pick any skill above (e.g. React 19, Canvas 60fps, MongoDB) to inspect the deployed products behind it.',

@@ -3,6 +3,7 @@ export const PROJECT_SCREENSHOT_SLUGS = [
   'nailplus',
   'dtst-passport',
   'law-office',
+  'kamigo',
   'kobo',
   'gymday',
   'prm393-studio',

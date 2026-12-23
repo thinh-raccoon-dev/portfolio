@@ -53,7 +53,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     const user = userEvent.setup();
     renderShell();
 
-    expect(screen.getByRole('link', { name: /Khám phá 10 dự án live/i })).toHaveAttribute('href', '#projects');
+    expect(screen.getByRole('link', { name: /Khám phá 11 dự án live/i })).toHaveAttribute('href', '#projects');
     expect(screen.getByRole('link', { name: /Trao đổi hợp tác/i })).toHaveAttribute('href', '#contact');
     const cvViLink = screen.getByRole('link', { name: /Tải CV/i });
     expect(cvViLink.getAttribute('href')).toContain('cv/Lai-Van-Thinh-CV-VI.pdf');
@@ -64,7 +64,7 @@ describe('RaccoonMascot, Navbar, and Hero shell', () => {
     const langBtn = screen.getByRole('button', { name: /Chuyển sang Tiếng Anh/i });
     await user.click(langBtn);
 
-    expect(screen.getByRole('link', { name: /Explore 10 live projects/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore 11 live projects/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Let's collaborate/i })).toBeInTheDocument();
     const cvEnLink = screen.getByRole('link', { name: /Download CV/i });
     expect(cvEnLink.getAttribute('href')).toContain('cv/Lai-Van-Thinh-CV-EN.pdf');

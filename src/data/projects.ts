@@ -150,6 +150,43 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Dual-Theme UI'],
   },
   {
+    id: 'kamigo',
+    tier: 'more',
+    categories: ['creative'],
+    title: 'Kamigo — Xe Điện Riêng 24/7',
+    subtitle: {
+      vi: 'Landing page đặt xe điện VinFast đưa đón sân bay, du lịch & báo giá tương tác',
+      en: 'Interactive EV Private Ride, Airport Transfer & Live Fare Estimator Landing Page',
+    },
+    year: '2026',
+    deployHost: 'GitHub Pages',
+    liveUrl: 'https://thinh-raccoon-dev.github.io/kamigo/',
+    githubUrl: 'https://github.com/thinh-raccoon-dev/kamigo',
+    screenshotPath: 'images/projects/kamigo.png',
+    accentHex: '#22A055',
+    role: {
+      vi: 'Creative Frontend Developer (Solo)',
+      en: 'Creative Frontend Developer (Solo)',
+    },
+    summary: {
+      vi: 'Landing page thương mại đặt xe điện VinFast VF 5 chạy riêng 24/7 không dùng framework: hiệu ứng nắng sớm Canvas 60fps, khám phá nội thất 5 điểm chạm nối SVG động, đồng hồ tính cước vòng cung 5–250 km và đặt chuyến nhanh 15 giây tự soạn tin nhắn Zalo kèm mã QR & danh thiếp .vcf.',
+      en: 'Zero-framework commercial EV ride-booking showcase for a 24/7 VinFast VF 5 service: 60fps morning-bokeh Canvas, 5-hotspot interactive vehicle explorer with dynamic SVG connectors, 5–250 km SVG arc fare estimator, and 15-second Zalo booking composer with vector QR & .vcf vCard export.',
+    },
+    highlights: {
+      vi: [
+        'Chuyển động mở màn WAAPI blur-rise kết hợp Canvas bokeh nắng sớm, đường cong lộ trình SVG 5 gói dịch vụ và cửa sổ clip-path mở theo cuộn.',
+        'Khám phá xe VinFast VF 5 qua 5 điểm chạm nội suy 60fps (lerp) nối đường dẫn SVG động cùng công cụ ước tính cước 5–250 km bằng đồng hồ vòng cung SVG.',
+        'Form đặt chuyến 15 giây tự động ghép nội dung tiếng Việt gửi thẳng Zalo, modal mã QR vector và tạo file danh thiếp điện tử (.vcf) tải trực tiếp.',
+      ],
+      en: [
+        'WAAPI blur-rise hero choreography paired with a morning-sunlight 2D Canvas, 5-route SVG curve switcher, and scroll-driven clip-path coastal portal.',
+        'Interactive VinFast VF 5 explorer with 5 lerped 60fps hotspots & dynamic SVG leader lines plus a 5–250 km semi-circular SVG arc fare estimator.',
+        '15-second booking composer generating real-time Zalo inquiry drafts alongside a vector QR modal and client-side .vcf digital business card download.',
+      ],
+    },
+    techStack: ['Vanilla JS', 'Canvas 60fps', 'Interactive SVG', 'WAAPI', 'HTML5', 'CSS3'],
+  },
+  {
     id: 'kobo',
     tier: 'more',
     categories: ['creative'],

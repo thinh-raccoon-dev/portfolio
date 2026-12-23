@@ -8,8 +8,9 @@ export interface KineticMarqueeProps {
   onSelectProject?: (project: ProjectItem) => void;
 }
 
-const ROW_1_SOURCE = PROJECTS.slice(0, 5);
-const ROW_2_SOURCE = PROJECTS.slice(5, 10);
+const MID = Math.ceil(PROJECTS.length / 2);
+const ROW_1_SOURCE = PROJECTS.slice(0, MID);
+const ROW_2_SOURCE = PROJECTS.slice(MID);
 
 const ROW_1_TRIPLED = [...ROW_1_SOURCE, ...ROW_1_SOURCE, ...ROW_1_SOURCE];
 const ROW_2_TRIPLED = [...ROW_2_SOURCE, ...ROW_2_SOURCE, ...ROW_2_SOURCE];
@@ -50,8 +51,13 @@ export function KineticMarquee({ onSelectProject }: KineticMarqueeProps) {
     };
   }, [reducedMotion]);
 
-  const renderTile = (project: ProjectItem, idx: number, rowTag: string) => {
-    const isDuplicate = idx >= 5;
+  const renderTile = (
+    project: ProjectItem,
+    idx: number,
+    rowTag: string,
+    sourceCount: number
+  ) => {
+    const isDuplicate = idx >= sourceCount;
     return (
       <button
         key={`${rowTag}-${project.id}-${idx}`}
@@ -103,7 +109,9 @@ export function KineticMarquee({ onSelectProject }: KineticMarqueeProps) {
           style={{ willChange: reducedMotion ? undefined : 'transform' }}
           className="flex w-max items-center gap-3"
         >
-          {ROW_1_TRIPLED.map((project, idx) => renderTile(project, idx, 'r1'))}
+          {ROW_1_TRIPLED.map((project, idx) =>
+            renderTile(project, idx, 'r1', ROW_1_SOURCE.length)
+          )}
         </div>
 
         {/* Row 2: Moves LEFT on scroll */}
@@ -112,7 +120,9 @@ export function KineticMarquee({ onSelectProject }: KineticMarqueeProps) {
           style={{ willChange: reducedMotion ? undefined : 'transform' }}
           className="flex w-max items-center gap-3"
         >
-          {ROW_2_TRIPLED.map((project, idx) => renderTile(project, idx, 'r2'))}
+          {ROW_2_TRIPLED.map((project, idx) =>
+            renderTile(project, idx, 'r2', ROW_2_SOURCE.length)
+          )}
         </div>
       </div>
     </section>

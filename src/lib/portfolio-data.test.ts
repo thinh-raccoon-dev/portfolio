@@ -41,14 +41,15 @@ describe('Portfolio domain data integrity', () => {
     expect(JOURNEY_MILESTONES.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('contains the exact 10 verified deployed projects including Solène (NailPlus), GymDay, Law Office, and dongthapgo.com', () => {
-    expect(PROJECTS).toHaveLength(10);
+  it('contains the exact 11 verified deployed projects including Kamigo, Solène (NailPlus), GymDay, Law Office, and dongthapgo.com', () => {
+    expect(PROJECTS).toHaveLength(11);
     const liveUrls = PROJECTS.map((p) => p.liveUrl);
     expect(liveUrls).toEqual([
       'https://thinh-raccoon-dev.github.io/TheBuild/',
       'https://nailplus.vercel.app/',
       'https://dongthapgo.com',
       'https://law-office-alpha.vercel.app/',
+      'https://thinh-raccoon-dev.github.io/kamigo/',
       'https://thinh-raccoon-dev.github.io/KOBO/',
       'https://gymday-alpha.vercel.app/',
       'https://thinh-raccoon-dev.github.io/-nPRM393/',
@@ -63,9 +64,11 @@ describe('Portfolio domain data integrity', () => {
       'dtst-passport',
       'law-office',
     ]);
-    expect(PROJECTS.filter((p) => p.tier === 'more')).toHaveLength(6);
+    expect(PROJECTS.filter((p) => p.tier === 'more')).toHaveLength(7);
     expect(PROJECTS.find((p) => p.id === 'anivsub')).toBeUndefined();
 
+    const kamigo = PROJECTS.find((p) => p.id === 'kamigo');
+    expect(kamigo?.githubUrl).toBe('https://github.com/thinh-raccoon-dev/kamigo');
     const nailplus = PROJECTS.find((p) => p.id === 'nailplus');
     expect(nailplus?.githubUrl).toBe('https://github.com/thinh-raccoon-dev/nail_plus');
     const gymday = PROJECTS.find((p) => p.id === 'gymday');
@@ -94,6 +97,7 @@ describe('Portfolio domain data integrity', () => {
 
   it('filters Tier 2 index tabs cleanly without any empty tab', () => {
     expect(filterIndexProjects(PROJECTS, 'more').map((p) => p.id)).toEqual([
+      'kamigo',
       'kobo',
       'gymday',
       'prm393-studio',
@@ -101,8 +105,8 @@ describe('Portfolio domain data integrity', () => {
       'raccoon-phim',
       'rimberio-coffee',
     ]);
-    expect(filterIndexProjects(PROJECTS, 'all')).toHaveLength(10);
-    expect(filterIndexProjects(PROJECTS, 'creative')).toHaveLength(6);
+    expect(filterIndexProjects(PROJECTS, 'all')).toHaveLength(11);
+    expect(filterIndexProjects(PROJECTS, 'creative')).toHaveLength(7);
     expect(filterIndexProjects(PROJECTS, 'fullstack')).toHaveLength(2);
     expect(filterIndexProjects(PROJECTS, 'media-edtech')).toHaveLength(3);
   });

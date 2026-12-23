@@ -12,9 +12,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'React 19', projectIds: ['dtst-passport', 'law-office', 'gymday', 'dtst-landing'] },
       { name: 'Next.js', projectIds: ['raccoon-phim'] },
       { name: 'TypeScript', projectIds: ['dtst-passport', 'law-office', 'gymday'] },
-      { name: 'JavaScript', projectIds: ['alba-34', 'kobo', 'nailplus', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
+      { name: 'JavaScript', projectIds: ['alba-34', 'kobo', 'nailplus', 'kamigo', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
       { name: 'Tailwind CSS 4', projectIds: ['dtst-passport', 'gymday', 'dtst-landing'] },
-      { name: 'HTML5 / CSS3', projectIds: ['alba-34', 'kobo', 'law-office', 'nailplus', 'prm393-studio', 'rimberio-coffee'] },
+      { name: 'HTML5 / CSS3', projectIds: ['alba-34', 'kobo', 'law-office', 'nailplus', 'kamigo', 'prm393-studio', 'rimberio-coffee'] },
     ],
   },
   {
@@ -26,11 +26,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     },
     skills: [
       { name: 'Three.js / WebGL', projectIds: ['nailplus'] },
-      { name: 'Canvas 60fps', projectIds: ['alba-34', 'kobo', 'nailplus'] },
-      { name: 'Interactive SVG', projectIds: ['alba-34', 'kobo'] },
+      { name: 'Canvas 60fps', projectIds: ['alba-34', 'kobo', 'nailplus', 'kamigo'] },
+      { name: 'Interactive SVG', projectIds: ['alba-34', 'kobo', 'kamigo'] },
       { name: 'Dual-Theme UI', projectIds: ['law-office', 'dtst-passport', 'gymday', 'prm393-studio'] },
       { name: 'GSAP / Scroll', projectIds: ['alba-34', 'kobo'] },
-      { name: 'Responsive UI', projectIds: ['law-office', 'nailplus', 'dtst-passport', 'gymday', 'dtst-landing', 'prm393-studio', 'rimberio-coffee'] },
+      { name: 'Responsive UI', projectIds: ['law-office', 'nailplus', 'kamigo', 'dtst-passport', 'gymday', 'dtst-landing', 'prm393-studio', 'rimberio-coffee'] },
     ],
   },
   {
@@ -57,10 +57,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     },
     skills: [
       { name: 'Vite', projectIds: ['dtst-passport', 'law-office', 'gymday', 'dtst-landing'] },
-      { name: 'Vercel & GitHub Pages', projectIds: ['alba-34', 'kobo', 'dtst-passport', 'law-office', 'nailplus', 'gymday', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
+      { name: 'Vercel & GitHub Pages', projectIds: ['alba-34', 'kobo', 'dtst-passport', 'law-office', 'nailplus', 'kamigo', 'gymday', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
       { name: 'Vitest & Playwright', projectIds: ['dtst-passport', 'gymday'] },
       { name: 'Flutter & Dart', projectIds: ['prm393-studio'] },
-      { name: 'Git / GitHub', projectIds: ['alba-34', 'kobo', 'dtst-passport', 'law-office', 'nailplus', 'gymday', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
+      { name: 'Git / GitHub', projectIds: ['alba-34', 'kobo', 'dtst-passport', 'law-office', 'nailplus', 'kamigo', 'gymday', 'prm393-studio', 'dtst-landing', 'raccoon-phim', 'rimberio-coffee'] },
     ],
   },
 ];

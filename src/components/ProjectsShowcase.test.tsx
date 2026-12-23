@@ -45,7 +45,8 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
       name: /Xem chi tiết: ALBA 34 — TheBuild/i,
     });
     expect(firstStageBtn.className).not.toContain('focus-visible:outline-none');
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(7);
+    expect(within(deployedIndex).getByText(/Kamigo — Xe Điện Riêng 24\/7/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText(/KŌBŌ Flagship Store/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText(/GymDay/i)).toBeInTheDocument();
     expect(within(deployedIndex).getByText('PRM393 Exam Studio')).toBeInTheDocument();
@@ -54,11 +55,11 @@ describe('AboutJourney, ProjectsShowcase, and ProjectModal', () => {
 
     // Switch through every filter tab and assert Tier 1 remains strictly 4 cards
     await user.click(screen.getByRole('tab', { name: /Tất cả/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(10);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(11);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Creative UI/i }));
-    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(6);
+    expect(within(deployedIndex).getAllByTestId(/^index-row-/)).toHaveLength(7);
     expect(within(flagshipDeck).getAllByTestId(/^flagship-card-/)).toHaveLength(4);
 
     await user.click(screen.getByRole('tab', { name: /Full-stack/i }));
